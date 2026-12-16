@@ -6,27 +6,23 @@ RUN npm ci
 COPY frontend/ ./
 RUN npm run build
 
-# Stage 2: Build Rust + Axum Release Binary
+# Stage 2: Clean Rust + Axum Release Build (no stub caching bugs)
 FROM rust:1-bookworm AS rust-builder
 WORKDIR /app
 COPY Cargo.toml Cargo.lock ./
-RUN mkdir src \
-    && echo "fn main() {}" > src/main.rs \
-    && cargo build --release \
-    && rm -rf src target/release/deps/qimam_asir_rust* target/release/qimam-asir-rust
 COPY src ./src
-RUN cargo build --release
+RUN cargo build --release \
+    && ls -lh /app/target/release/qimam-asir-rust
 
 # Stage 3: Minimal Production Runtime Image
 FROM debian:bookworm-slim AS runtime
 WORKDIR /app
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends ca-certificates curl \
+    && apt-get install -y --no-install-recommends ca-certificates \
     && rm -rf /var/lib/apt/lists/*
 COPY --from=rust-builder /app/target/release/qimam-asir-rust /app/qimam-asir-rust
 COPY --from=frontend-builder /app/dist /app/dist
+RUN chmod +x /app/qimam-asir-rust
 ENV PORT=8080
 EXPOSE 8080
-HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
-    CMD curl -fsS http://127.0.0.1:${PORT}/api/health || exit 1
 CMD ["/app/qimam-asir-rust"]
