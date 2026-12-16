@@ -62,33 +62,33 @@ export const AsirHeroBanner: React.FC<AsirHeroBannerProps> = ({
 
   return (
     <section className="relative -mt-[76px] overflow-visible">
-      {/* Seamless Full-Bleed Panoramic Asir Highlands & Heritage Stone Village Backdrop extending right behind Navbar */}
-      <div className="relative min-h-[290px] sm:min-h-[320px] lg:min-h-[345px] w-full overflow-hidden">
+      {/* Seamless Full-Bleed Distant Panoramic Asir Highlands & Hilltop Stone Village */}
+      <div className="relative min-h-[280px] sm:min-h-[310px] lg:min-h-[335px] w-full overflow-hidden">
         <img
-          src="/images/hero_asir_panorama.jpg"
+          src="/images/hero_asir_panorama.jpg?v=2"
           alt="مرتفعات منطقة عسير والقرى الحجرية التراثية"
-          className="absolute inset-0 h-full w-full object-cover object-[center_45%]"
+          className="absolute inset-0 h-full w-full object-cover object-[center_48%]"
         />
 
-        {/* Soft Seamless Misty Overlays — White Sky Fade Under Navbar + Crisp Open Mist on Left */}
+        {/* Delicate Atmospheric Overlays — Keeps Distant Village & Mountains Vivid & Crisp */}
         {darkMode ? (
           <>
-            <div className="absolute inset-0 bg-gradient-to-b from-[#071813]/90 via-[#071813]/40 to-[#061510]/90" />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#071813]/82 via-[#071813]/35 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-b from-[#071813]/85 via-[#071813]/30 to-[#061510]/85" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#071813]/70 via-[#071813]/25 to-transparent" />
           </>
         ) : (
           <>
-            {/* Seamless bright top fog directly beneath the transparent Navbar */}
-            <div className="absolute inset-0 bg-gradient-to-b from-white/95 via-white/35 via-38% to-transparent" />
-            {/* Gentle bottom blend */}
-            <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#F7FAF8]/90 to-transparent" />
-            {/* Left-side bright morning mist so headline pops effortlessly */}
-            <div className="absolute inset-0 bg-gradient-to-r from-white/85 via-[#F4FAF7]/50 to-transparent" />
+            {/* Light top sky veil seamlessly blending behind the transparent Navbar */}
+            <div className="absolute inset-0 bg-gradient-to-b from-white/85 via-white/15 via-30% to-transparent" />
+            {/* Soft left-side readability veil leaving right hilltop village 100% crisp */}
+            <div className="absolute inset-0 bg-gradient-to-r from-white/55 via-white/15 via-45% to-transparent" />
+            {/* Subtle bottom edge blend */}
+            <div className="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#F7FAF8]/75 to-transparent" />
           </>
         )}
 
         {/* Hero Foreground Content */}
-        <div className="relative z-10 mx-auto flex min-h-[290px] sm:min-h-[320px] lg:min-h-[345px] max-w-[1440px] flex-col justify-between px-4 pt-[92px] pb-6 sm:px-6 lg:px-8">
+        <div className="relative z-10 mx-auto flex min-h-[280px] sm:min-h-[310px] lg:min-h-[335px] max-w-[1440px] flex-col justify-between px-4 pt-[86px] pb-5 sm:px-6 lg:px-8">
           {/* Headline positioned cleanly on the LEFT misty expanse — exact match to reference */}
           <div className="flex w-full justify-end pt-2 sm:pt-4">
             <div className="max-w-xl text-center sm:text-center lg:pl-8">

@@ -620,7 +620,7 @@ dependencies = [
 
 [[package]]
 name = "qimam-asir-rust"
-version = "1.1.6"
+version = "1.1.7"
 dependencies = [
  "axum",
  "reqwest",
