@@ -29,6 +29,7 @@ import { PropertyDetailModal } from './components/PropertyDetailModal';
 import { AiAdvisorDrawer } from './components/AiAdvisorDrawer';
 import { AnalyticsPageHeader } from './components/AnalyticsPageHeader';
 import { LiveAsirClimateAndWikiSection } from './components/LiveAsirIntelPanels';
+import { CityLiveWeatherBadge, rustLiveCitiesWeather } from './api/rustBackend';
 
 function readPageFromHash(): AppPage {
   if (window.location.hash.startsWith('#/analytics')) return 'analytics';
@@ -61,6 +62,23 @@ export default function App() {
   const [advisorOpen, setAdvisorOpen] = useState(false);
   const [advisorPrefill, setAdvisorPrefill] = useState<string | undefined>(undefined);
   const [darkMode, setDarkMode] = useState(false);
+  const [weatherByCity, setWeatherByCity] = useState<Record<string, CityLiveWeatherBadge>>({});
+
+  useEffect(() => {
+    let cancelled = false;
+    rustLiveCitiesWeather().then((list) => {
+      if (!cancelled && list) {
+        const map: Record<string, CityLiveWeatherBadge> = {};
+        list.forEach((item) => {
+          map[item.cityId] = item;
+        });
+        setWeatherByCity(map);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   useEffect(() => {
     localStorage.setItem('qimam_asir_favorites', JSON.stringify(favoriteIds));
@@ -164,6 +182,7 @@ export default function App() {
             onToggleCompare={handleToggleCompare}
             onOpenAdvisor={handleOpenAdvisor}
             onOpenPropertiesPage={() => navigateTo('properties')}
+            weatherByCity={weatherByCity}
             darkMode={darkMode}
           />
 
@@ -281,6 +300,7 @@ export default function App() {
             onToggleFavoritesFilter={() => setShowFavoritesOnly((v) => !v)}
             onOpenDetail={setDetailProperty}
             onLocateOnMap={handleLocateOnMap}
+            weatherByCity={weatherByCity}
             darkMode={darkMode}
           />
 

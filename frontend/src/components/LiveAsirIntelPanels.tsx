@@ -15,10 +15,8 @@ import {
 } from 'lucide-react';
 import { ASIR_CITIES, CityId, PropertyItem } from '../data/asirData';
 import {
-  CityLiveWeatherBadge,
   LiveClimateIntel,
   WikiCityGuide,
-  rustLiveCitiesWeather,
   rustLiveClimate,
   rustLiveWiki,
 } from '../api/rustBackend';
@@ -47,8 +45,6 @@ export const LiveAsirClimateAndWikiSection: React.FC<LiveAsirClimateAndWikiSecti
   focusedProperty,
   darkMode,
 }) => {
-  const [citiesWeather, setCitiesWeather] = useState<CityLiveWeatherBadge[]>([]);
-  const [loadingCities, setLoadingCities] = useState(true);
   const [activeClimate, setActiveClimate] = useState<LiveClimateIntel | null>(null);
   const [loadingClimate, setLoadingClimate] = useState(true);
   const [wikiGuide, setWikiGuide] = useState<WikiCityGuide | null>(null);
@@ -66,20 +62,6 @@ export const LiveAsirClimateAndWikiSection: React.FC<LiveAsirClimateAndWikiSecti
   const targetOrientation = focusedProperty?.orientation ?? '';
   const wikiCityId =
     selectedCity !== 'all' ? selectedCity : focusedProperty?.cityId ?? 'all';
-
-  useEffect(() => {
-    let cancelled = false;
-    setLoadingCities(true);
-    rustLiveCitiesWeather().then((res) => {
-      if (!cancelled) {
-        if (res) setCitiesWeather(res);
-        setLoadingCities(false);
-      }
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -119,73 +101,37 @@ export const LiveAsirClimateAndWikiSection: React.FC<LiveAsirClimateAndWikiSecti
 
   return (
     <section className="pb-10">
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 space-y-6">
-        {/* 1. Live Open-Meteo Weather Strip across all 6 Asir Cities */}
-        <div className={`asir-card border p-5 sm:p-6 ${cardSurface}`}>
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-            <div className="space-y-1">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-400/20 px-3 py-1 text-[11px] font-extrabold text-emerald-800 dark:text-emerald-300">
-                <Sparkles className="h-3.5 w-3.5" />
-                بيانات حية ومباشرة عبر خادم Rust · Open-Meteo + Sunrise-Sunset + ويكيبيديا العربية
-              </span>
-              <h2 className="font-display text-xl sm:text-2xl font-black">
-                رادار الطقس الحي والضباب ونقاء الهواء في مدن عسير الآن
-              </h2>
-            </div>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200/80 bg-emerald-50/80 px-3 py-1 text-xs font-bold text-emerald-800 dark:border-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
-              <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-              محدث تلقائياً من الأقمار الصناعية
-            </span>
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 space-y-5">
+        {/* Compact city switcher chips for Solar Compass & Arabic Wikipedia */}
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-1.5">
+            {ASIR_CITIES.map((c) => {
+              const active = activeCityInfo?.id === c.id;
+              return (
+                <button
+                  key={c.id}
+                  type="button"
+                  onClick={() => onSelectCity(c.id)}
+                  className={`rounded-full border px-3.5 py-1 text-xs font-extrabold transition-all cursor-pointer ${
+                    active
+                      ? 'border-emerald-400 bg-gradient-to-l from-emerald-400 to-green-400 text-emerald-950 shadow-sm'
+                      : darkMode
+                        ? 'border-emerald-900 bg-[#0B221B] text-emerald-100/80 hover:border-emerald-700'
+                        : 'border-emerald-200/80 bg-white text-slate-600 hover:border-emerald-400 hover:bg-emerald-50'
+                  }`}
+                >
+                  {c.name}
+                </button>
+              );
+            })}
           </div>
-
-          {loadingCities ? (
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-              {Array.from({ length: 6 }).map((_, idx) => (
-                <div
-                  key={idx}
-                  className={`h-28 rounded-2xl border animate-pulse ${subtleBox}`}
-                />
-              ))}
-            </div>
-          ) : (
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-              {citiesWeather.map((cw) => {
-                const isSelected = selectedCity === cw.cityId;
-                return (
-                  <button
-                    key={cw.cityId}
-                    type="button"
-                    onClick={() => onSelectCity(cw.cityId as CityId)}
-                    className={`rounded-2xl border p-3.5 text-right transition-all cursor-pointer ${
-                      isSelected
-                        ? 'border-emerald-400 bg-gradient-to-br from-emerald-400/20 to-green-300/10 ring-2 ring-emerald-400/40'
-                        : `${subtleBox} hover:border-emerald-300 dark:hover:border-emerald-700`
-                    }`}
-                  >
-                    <div className="flex items-center justify-between gap-1">
-                      <span className="font-display text-sm font-black">{cw.cityName}</span>
-                      <span className="text-lg leading-none">{cw.weatherEmoji}</span>
-                    </div>
-                    <div className="mt-1.5 flex items-baseline gap-1.5">
-                      <span className="font-display text-2xl font-black tabular-nums text-emerald-600 dark:text-emerald-300">
-                        {cw.temperatureC}°
-                      </span>
-                      <span className="text-[11px] font-semibold text-slate-500 dark:text-emerald-200/60 truncate">
-                        {cw.weatherLabel}
-                      </span>
-                    </div>
-                    <div className="mt-2 flex items-center justify-between text-[10px] font-bold text-slate-500 dark:text-emerald-200/65 tabular-nums">
-                      <span>🌫️ ضباب {cw.fogIndexPct}%</span>
-                      <span>🍃 AQI {cw.europeanAqi}</span>
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
-          )}
+          <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-emerald-700 dark:text-emerald-300">
+            <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+            طقس وضباب ونقاء هواء كل عقار ظاهر كفقاعة حية بجانبه على الخريطة
+          </span>
         </div>
 
-        {/* 2. Two-Column Deep Live Intelligence: Alpine Solar Compass + Arabic Wikipedia City Guide */}
+        {/* Two-Column Deep Live Intelligence: Alpine Solar Compass + Arabic Wikipedia City Guide */}
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
           {/* Left: Live Sunrise-Sunset Solar Compass & 5-Day Mountain Forecast */}
           <div className={`asir-card border p-6 lg:col-span-7 flex flex-col justify-between gap-5 ${cardSurface}`}>

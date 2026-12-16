@@ -1,6 +1,6 @@
 [package]
 name = "qimam-asir-rust"
-version = "1.1.0"
+version = "1.1.1"
 edition = "2021"
 description = "قمم عسير العقارية — منصة التحليل المكاني ومؤشر العدل لمنطقة عسير مبنية بلغة Rust"
 

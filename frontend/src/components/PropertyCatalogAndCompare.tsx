@@ -22,7 +22,7 @@ import {
 } from '../data/asirData';
 import { formatSAR, getMojDeltaPct } from '../utils/spatialUtils';
 import { ComparisonGoal, generateComparisonVerdict } from '../utils/aiEngine';
-import { rustCompareVerdict } from '../api/rustBackend';
+import { CityLiveWeatherBadge, rustCompareVerdict } from '../api/rustBackend';
 
 type SortOption = 'newest' | 'price-asc' | 'roi-desc' | 'elevation-desc';
 
@@ -91,6 +91,7 @@ interface PropertyCatalogSectionProps {
   onToggleFavoritesFilter: () => void;
   onOpenDetail: (property: PropertyItem) => void;
   onLocateOnMap: (property: PropertyItem) => void;
+  weatherByCity?: Record<string, CityLiveWeatherBadge>;
   darkMode: boolean;
 }
 
@@ -109,6 +110,7 @@ export const PropertyCatalogSection: React.FC<PropertyCatalogSectionProps> = ({
   onToggleFavoritesFilter,
   onOpenDetail,
   onLocateOnMap,
+  weatherByCity = {},
   darkMode,
 }) => {
   const [sortBy, setSortBy] = useState<SortOption>('newest');
@@ -371,6 +373,23 @@ export const PropertyCatalogSection: React.FC<PropertyCatalogSectionProps> = ({
                           </button>
                         </div>
                       </div>
+
+                      {weatherByCity[prop.cityId] && (
+                        <div
+                          title={`الطقس الحي والضباب ونقاء الهواء الآن في ${prop.cityName}`}
+                          className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full border border-emerald-300/45 bg-[#062E23]/85 px-3 py-1 text-[11px] font-extrabold text-emerald-50 shadow-lg backdrop-blur-md tabular-nums"
+                        >
+                          <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                          <span>
+                            {weatherByCity[prop.cityId].weatherEmoji}{' '}
+                            {weatherByCity[prop.cityId].temperatureC}°م
+                          </span>
+                          <span className="text-emerald-300/50">·</span>
+                          <span>🌫️ ضباب {weatherByCity[prop.cityId].fogIndexPct}%</span>
+                          <span className="text-emerald-300/50">·</span>
+                          <span>🍃 AQI {weatherByCity[prop.cityId].europeanAqi}</span>
+                        </div>
+                      )}
                     </div>
                   </div>
 

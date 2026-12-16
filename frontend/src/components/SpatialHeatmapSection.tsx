@@ -57,7 +57,7 @@ import {
   getSarawatCorridorCoords,
   haversineKm,
 } from '../utils/spatialUtils';
-import { rustSpatialScan } from '../api/rustBackend';
+import { CityLiveWeatherBadge, rustSpatialScan } from '../api/rustBackend';
 
 interface SpatialHeatmapSectionProps {
   properties: PropertyItem[];
@@ -72,6 +72,7 @@ interface SpatialHeatmapSectionProps {
   onToggleCompare: (id: string) => void;
   onOpenAdvisor: (prefill?: string) => void;
   onOpenPropertiesPage?: () => void;
+  weatherByCity?: Record<string, CityLiveWeatherBadge>;
   darkMode: boolean;
 }
 
@@ -108,6 +109,7 @@ export const SpatialHeatmapSection: React.FC<SpatialHeatmapSectionProps> = ({
   onToggleCompare,
   onOpenAdvisor,
   onOpenPropertiesPage,
+  weatherByCity = {},
   darkMode,
 }) => {
   const [layerMetric, setLayerMetric] = useState<LayerMetric>('prices');
@@ -276,14 +278,25 @@ export const SpatialHeatmapSection: React.FC<SpatialHeatmapSectionProps> = ({
             ? `${prop.expectedRoiPct}% عائد`
             : formatShortPrice(prop.price);
 
+      const cityW = weatherByCity[prop.cityId];
+      const weatherMiniHtml = cityW
+        ? `<span class="asir-weather-bubble tabular-nums" title="طقس ${cityW.cityName} الآن: ${cityW.temperatureC}°م · ضباب ${cityW.fogIndexPct}% · نقاء الهواء AQI ${cityW.europeanAqi}">
+            <span>${cityW.weatherEmoji}</span>
+            <span>${Math.round(cityW.temperatureC)}°</span>
+          </span>`
+        : '';
+
       const icon = L.divIcon({
         className: 'custom-asir-marker',
-        html: `<div class="asir-price-pill ${isActive ? 'is-active' : ''}">
-          <span class="tier-dot" style="background:${dotColor}"></span>
-          <span class="tabular-nums">${pillLabel}</span>
+        html: `<div class="asir-marker-wrap">
+          <div class="asir-price-pill ${isActive ? 'is-active' : ''}">
+            <span class="tier-dot" style="background:${dotColor}"></span>
+            <span class="tabular-nums">${pillLabel}</span>
+          </div>
+          ${weatherMiniHtml}
         </div>`,
-        iconSize: [112, 34],
-        iconAnchor: [56, 17],
+        iconSize: [cityW ? 176 : 112, 34],
+        iconAnchor: [cityW ? 88 : 56, 17],
       });
 
       const marker = L.marker([prop.lat, prop.lng], {
@@ -311,6 +324,17 @@ export const SpatialHeatmapSection: React.FC<SpatialHeatmapSectionProps> = ({
           <span class="absolute bottom-2 right-2 rounded-full bg-[#061A14]/80 border border-emerald-400/30 backdrop-blur px-2.5 py-0.5 text-[11px] font-bold text-emerald-100">
             ${prop.cityName} · ارتفاع ${prop.elevationM.toLocaleString('en-US')}م
           </span>
+          ${
+            cityW
+              ? `<span class="absolute top-2 right-2 inline-flex items-center gap-1.5 rounded-full bg-[#062E23]/88 border border-emerald-300/45 backdrop-blur-md px-2.5 py-1 text-[10px] font-extrabold text-emerald-50 tabular-nums shadow">
+                  <span>${cityW.weatherEmoji} ${cityW.temperatureC}°م</span>
+                  <span class="text-emerald-300/60">|</span>
+                  <span>🌫️ ${cityW.fogIndexPct}%</span>
+                  <span class="text-emerald-300/60">|</span>
+                  <span>🍃 AQI ${cityW.europeanAqi}</span>
+                </span>`
+              : ''
+          }
         </div>
         <div class="p-4 space-y-2.5">
           <div>
@@ -372,7 +396,7 @@ export const SpatialHeatmapSection: React.FC<SpatialHeatmapSectionProps> = ({
         marker.openPopup();
       }
     });
-  }, [properties, focusedProperty, layerMetric, compareIds, onFocusProperty, onOpenDetail, onToggleCompare]);
+  }, [properties, focusedProperty, layerMetric, compareIds, weatherByCity, onFocusProperty, onOpenDetail, onToggleCompare]);
 
   // 5. Render Heatmap Circles Layer
   useEffect(() => {
@@ -1000,6 +1024,22 @@ export const SpatialHeatmapSection: React.FC<SpatialHeatmapSectionProps> = ({
                     </div>
                   )}
                   <div className="absolute inset-0 bg-gradient-to-t from-[#061A14]/90 via-[#061A14]/25 to-transparent" />
+                  {weatherByCity[focusedProperty.cityId] && (
+                    <div
+                      title="رادار الطقس الحي والضباب ونقاء الهواء لموقع العقار (Open-Meteo)"
+                      className="absolute top-2.5 right-3 inline-flex items-center gap-1.5 rounded-full border border-emerald-300/45 bg-[#062E23]/85 px-3 py-1 text-[11px] font-extrabold text-emerald-50 shadow-lg backdrop-blur-md tabular-nums"
+                    >
+                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                      <span>
+                        {weatherByCity[focusedProperty.cityId].weatherEmoji}{' '}
+                        {weatherByCity[focusedProperty.cityId].temperatureC}°م
+                      </span>
+                      <span className="text-emerald-300/50">·</span>
+                      <span>🌫️ ضباب {weatherByCity[focusedProperty.cityId].fogIndexPct}%</span>
+                      <span className="text-emerald-300/50">·</span>
+                      <span>🍃 AQI {weatherByCity[focusedProperty.cityId].europeanAqi}</span>
+                    </div>
+                  )}
                   <div className="absolute bottom-3 right-3.5 left-3.5 flex items-end justify-between gap-2">
                     <div className="min-w-0">
                       <span className="text-[11px] font-bold text-emerald-300">
