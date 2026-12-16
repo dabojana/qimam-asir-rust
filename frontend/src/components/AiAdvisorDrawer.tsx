@@ -131,7 +131,7 @@ export const AiAdvisorDrawer: React.FC<AiAdvisorDrawerProps> = ({
         className={`flex h-full w-full max-w-md flex-col border-r shadow-2xl ${
           darkMode
             ? 'border-emerald-900 bg-[#061510] text-emerald-50'
-            : 'border-emerald-200/80 bg-[#F5FAF7] text-[#0A1F18]'
+            : 'border-emerald-200/80 bg-[#F7FAF8] text-[#0F172A]'
         }`}
       >
         {/* Header */}
@@ -141,7 +141,7 @@ export const AiAdvisorDrawer: React.FC<AiAdvisorDrawerProps> = ({
           }`}
         >
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-300 via-emerald-400 to-green-400 text-emerald-950 shadow-md shadow-emerald-400/35">
+            <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-300 via-emerald-400 to-green-400 text-white shadow-md shadow-[#0A8746]/30">
               <Sparkles className="h-5 w-5" />
             </div>
             <div>
@@ -202,13 +202,13 @@ export const AiAdvisorDrawer: React.FC<AiAdvisorDrawerProps> = ({
                 className={`flex-1 rounded-full border px-3 py-1.5 text-xs outline-none ${
                   darkMode
                     ? 'border-emerald-800 bg-[#0B221B] text-white'
-                    : 'border-emerald-200 bg-white text-[#0A1F18]'
+                    : 'border-emerald-200 bg-white text-[#0F172A]'
                 }`}
               />
               <button
                 type="button"
                 onClick={() => setShowKeyConfig(false)}
-                className="rounded-full bg-gradient-to-l from-emerald-400 to-green-400 px-4 py-1.5 font-extrabold text-emerald-950 cursor-pointer"
+                className="rounded-full bg-[#0A8746] hover:bg-[#08703A] px-4 py-1.5 font-extrabold text-white cursor-pointer"
               >
                 حفظ
               </button>
@@ -233,10 +233,10 @@ export const AiAdvisorDrawer: React.FC<AiAdvisorDrawerProps> = ({
                 <div
                   className={`max-w-[90%] rounded-3xl px-4 py-3 text-sm leading-relaxed whitespace-pre-line shadow-sm ${
                     msg.role === 'user'
-                      ? 'bg-gradient-to-l from-emerald-400 to-green-400 text-emerald-950 font-semibold rounded-br-md'
+                      ? 'bg-[#0A8746] hover:bg-[#08703A] text-white font-semibold rounded-br-md'
                       : darkMode
                         ? 'bg-[#0B221B] border border-emerald-900/70 text-emerald-50 rounded-bl-md'
-                        : 'bg-white border border-emerald-950/[0.07] text-[#0A1F18] rounded-bl-md'
+                        : 'bg-white border border-emerald-950/[0.07] text-[#0F172A] rounded-bl-md'
                   }`}
                 >
                   {renderFormattedText(msg.content)}
@@ -256,7 +256,7 @@ export const AiAdvisorDrawer: React.FC<AiAdvisorDrawerProps> = ({
                         className={`flex w-full items-center justify-between gap-2 rounded-2xl border p-3 text-right text-xs transition-all hover:border-emerald-400 cursor-pointer ${
                           darkMode
                             ? 'border-emerald-900 bg-[#0B221B] text-emerald-50'
-                            : 'border-emerald-200/80 bg-white text-[#0A1F18]'
+                            : 'border-emerald-200/80 bg-white text-[#0F172A]'
                         }`}
                       >
                         <div className="min-w-0">
@@ -329,14 +329,14 @@ export const AiAdvisorDrawer: React.FC<AiAdvisorDrawerProps> = ({
               className={`flex-1 rounded-full border px-4 py-3 text-sm outline-none transition-colors ${
                 darkMode
                   ? 'border-emerald-800 bg-[#071813] text-white placeholder:text-emerald-200/40 focus:border-emerald-400'
-                  : 'border-emerald-200/80 bg-[#F4FBF7] text-[#0A1F18] placeholder:text-slate-400 focus:border-emerald-400 focus:bg-white'
+                  : 'border-emerald-200/80 bg-[#F4FBF7] text-[#0F172A] placeholder:text-slate-400 focus:border-emerald-400 focus:bg-white'
               }`}
             />
             <button
               type="submit"
               disabled={!input.trim() || isThinking}
               aria-label="إرسال"
-              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-l from-emerald-400 to-green-400 text-emerald-950 shadow-md shadow-emerald-400/35 transition-all hover:brightness-105 disabled:opacity-40 cursor-pointer"
+              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#0A8746] hover:bg-[#08703A] text-white shadow-md shadow-[#0A8746]/30 transition-all hover:brightness-105 disabled:opacity-40 cursor-pointer"
             >
               <Send className="h-4 w-4" />
             </button>

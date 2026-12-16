@@ -160,7 +160,7 @@ export const PropertyCatalogSection: React.FC<PropertyCatalogSectionProps> = ({
     <section
       id="properties"
       className={`py-12 transition-colors ${
-        darkMode ? 'bg-[#061510]' : 'bg-[#F5FAF7]'
+        darkMode ? 'bg-[#061510]' : 'bg-[#F7FAF8]'
       }`}
     >
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
@@ -186,7 +186,7 @@ export const PropertyCatalogSection: React.FC<PropertyCatalogSectionProps> = ({
                 className={`w-64 rounded-full border py-2.5 pr-10 pl-4 text-xs font-semibold outline-none transition-all ${
                   darkMode
                     ? 'border-emerald-900 bg-[#0B221B] text-emerald-50 placeholder:text-emerald-200/40 focus:border-emerald-400'
-                    : 'border-emerald-950/[0.08] bg-white text-[#0A1F18] placeholder:text-slate-400 focus:border-emerald-400 focus:ring-2 focus:ring-emerald-400/20'
+                    : 'border-emerald-950/[0.08] bg-white text-[#0F172A] placeholder:text-slate-400 focus:border-emerald-400 focus:ring-2 focus:ring-emerald-400/20'
                 }`}
               />
             </div>
@@ -220,7 +220,7 @@ export const PropertyCatalogSection: React.FC<PropertyCatalogSectionProps> = ({
               onClick={() => onSelectCity('all')}
               className={`rounded-full px-4 py-1.5 text-xs font-extrabold transition-all cursor-pointer ${
                 selectedCity === 'all'
-                  ? 'bg-[#07261D] text-white shadow-sm dark:bg-emerald-400 dark:text-emerald-950'
+                  ? 'bg-[#07261D] text-white shadow-sm dark:bg-emerald-400 dark:text-white'
                   : darkMode
                     ? 'bg-[#0B221B] text-emerald-100/80 border border-emerald-900 hover:bg-emerald-950'
                     : 'bg-white text-slate-600 border border-emerald-950/[0.08] hover:border-emerald-300 hover:bg-emerald-50/60'
@@ -235,7 +235,7 @@ export const PropertyCatalogSection: React.FC<PropertyCatalogSectionProps> = ({
                 onClick={() => onSelectCity(c.id)}
                 className={`rounded-full px-4 py-1.5 text-xs font-extrabold transition-all cursor-pointer ${
                   selectedCity === c.id
-                    ? 'bg-gradient-to-l from-emerald-400 to-green-400 text-emerald-950 shadow-sm shadow-emerald-400/35'
+                    ? 'bg-[#0A8746] hover:bg-[#08703A] text-white shadow-sm shadow-[#0A8746]/30'
                     : darkMode
                       ? 'bg-[#0B221B] text-emerald-100/80 border border-emerald-900 hover:bg-emerald-950'
                       : 'bg-white text-slate-600 border border-emerald-950/[0.08] hover:border-emerald-300 hover:bg-emerald-50/60'
@@ -304,7 +304,7 @@ export const PropertyCatalogSection: React.FC<PropertyCatalogSectionProps> = ({
                 setSearchQuery('');
                 if (showFavoritesOnly) onToggleFavoritesFilter();
               }}
-              className="mt-4 rounded-full bg-gradient-to-l from-emerald-400 to-green-400 px-6 py-2.5 text-sm font-extrabold text-emerald-950 hover:brightness-105 cursor-pointer"
+              className="mt-4 rounded-full bg-[#0A8746] hover:bg-[#08703A] px-6 py-2.5 text-sm font-extrabold text-white hover:brightness-105 cursor-pointer"
             >
               عرض جميع العقارات
             </button>
@@ -467,7 +467,7 @@ export const PropertyCatalogSection: React.FC<PropertyCatalogSectionProps> = ({
                       <button
                         type="button"
                         onClick={() => onOpenDetail(prop)}
-                        className="flex-1 rounded-full bg-[#07261D] py-3 text-sm font-bold text-white shadow-sm transition-all hover:bg-[#0C3C2E] active:scale-[0.99] cursor-pointer dark:bg-gradient-to-l dark:from-emerald-400 dark:to-green-400 dark:text-emerald-950 dark:font-extrabold"
+                        className="flex-1 rounded-full bg-[#07261D] py-3 text-sm font-bold text-white shadow-sm transition-all hover:bg-[#0C3C2E] active:scale-[0.99] cursor-pointer dark:bg-gradient-to-l dark:from-emerald-400 dark:to-green-400 dark:text-white dark:font-extrabold"
                       >
                         تفاصيل وحاسبة التمويل
                       </button>
@@ -476,7 +476,7 @@ export const PropertyCatalogSection: React.FC<PropertyCatalogSectionProps> = ({
                         onClick={() => onToggleCompare(prop.id)}
                         className={`inline-flex items-center gap-1.5 rounded-full border px-5 py-3 text-sm font-extrabold transition-all cursor-pointer ${
                           isCompared
-                            ? 'border-emerald-400 bg-gradient-to-l from-emerald-200/80 to-green-200/80 text-emerald-950 dark:bg-emerald-900 dark:text-emerald-100'
+                            ? 'border-emerald-400 bg-gradient-to-l from-emerald-200/80 to-green-200/80 text-white dark:bg-emerald-900 dark:text-emerald-100'
                             : darkMode
                               ? 'border-emerald-900 bg-emerald-950/60 text-emerald-100 hover:bg-emerald-900/60'
                               : 'border-emerald-950/[0.1] bg-white text-slate-700 hover:border-emerald-300 hover:bg-emerald-50/60'
@@ -533,7 +533,7 @@ export const PropertyCatalogSection: React.FC<PropertyCatalogSectionProps> = ({
                     }}
                     className={`h-9 w-9 rounded-full text-xs font-black tabular-nums transition-all cursor-pointer ${
                       pageNum === safePage
-                        ? 'bg-gradient-to-l from-emerald-400 to-green-400 text-emerald-950 shadow-sm'
+                        ? 'bg-[#0A8746] hover:bg-[#08703A] text-white shadow-sm'
                         : 'border border-emerald-950/[0.08] bg-white text-slate-600 hover:bg-emerald-50 dark:border-emerald-900 dark:bg-[#071813] dark:text-emerald-200'
                     }`}
                   >
@@ -690,7 +690,7 @@ export const PropertyCompareSection: React.FC<PropertyCompareSectionProps> = ({
             <button
               type="button"
               onClick={onBrowseProperties}
-              className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-gradient-to-l from-emerald-400 to-green-400 px-5 py-2.5 text-xs font-extrabold text-emerald-950 cursor-pointer"
+              className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-[#0A8746] hover:bg-[#08703A] px-5 py-2.5 text-xs font-extrabold text-white cursor-pointer"
             >
               <span>استعراض العقارات والخرائط</span>
               <ArrowLeft className="h-3.5 w-3.5" />
@@ -882,7 +882,7 @@ export const PropertyCompareSection: React.FC<PropertyCompareSectionProps> = ({
                       }}
                       className={`rounded-full px-4 py-2 text-xs font-extrabold transition-all cursor-pointer ${
                         compareGoal === g.id
-                          ? 'bg-gradient-to-l from-emerald-400 to-green-400 text-emerald-950 shadow-sm'
+                          ? 'bg-[#0A8746] hover:bg-[#08703A] text-white shadow-sm'
                           : darkMode
                             ? 'bg-emerald-950 text-emerald-100 border border-emerald-900 hover:bg-emerald-900'
                             : 'bg-white text-slate-700 border border-emerald-200/80 hover:bg-emerald-50'
@@ -896,9 +896,9 @@ export const PropertyCompareSection: React.FC<PropertyCompareSectionProps> = ({
                     type="button"
                     disabled={comparedItems.length < 2}
                     onClick={() => setShowAiVerdict(true)}
-                    className="inline-flex items-center gap-1.5 rounded-full bg-[#07261D] px-5 py-2 text-xs font-bold text-white transition-all hover:bg-[#0C3C2E] disabled:opacity-40 cursor-pointer dark:bg-emerald-400 dark:text-emerald-950"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-[#07261D] px-5 py-2 text-xs font-bold text-white transition-all hover:bg-[#0C3C2E] disabled:opacity-40 cursor-pointer dark:bg-emerald-400 dark:text-white"
                   >
-                    <Sparkles className="h-3.5 w-3.5 text-emerald-300 dark:text-emerald-950" />
+                    <Sparkles className="h-3.5 w-3.5 text-emerald-300 dark:text-white" />
                     <span>تحليل المقارنة بالذكاء الاصطناعي</span>
                   </button>
                 </div>

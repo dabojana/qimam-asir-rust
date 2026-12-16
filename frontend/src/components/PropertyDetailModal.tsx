@@ -127,7 +127,7 @@ export const PropertyDetailModal: React.FC<PropertyDetailModalProps> = ({
         className={`relative flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-[28px] border shadow-2xl ${
           darkMode
             ? 'border-emerald-900 bg-[#0B221B] text-emerald-50'
-            : 'border-emerald-200/80 bg-white text-[#0A1F18]'
+            : 'border-emerald-200/80 bg-white text-[#0F172A]'
         }`}
       >
         {/* Top Modal Header */}
@@ -348,7 +348,7 @@ export const PropertyDetailModal: React.FC<PropertyDetailModalProps> = ({
                       onClick={() => setYears(y)}
                       className={`flex-1 rounded-full py-1.5 text-xs font-extrabold cursor-pointer transition-all ${
                         years === y
-                          ? 'bg-gradient-to-l from-emerald-400 to-green-400 text-emerald-950 shadow-xs'
+                          ? 'bg-[#0A8746] hover:bg-[#08703A] text-white shadow-xs'
                           : darkMode
                             ? 'bg-[#071813] text-emerald-200 border border-emerald-900'
                             : 'bg-white text-slate-700 border border-emerald-200'
@@ -451,7 +451,7 @@ export const PropertyDetailModal: React.FC<PropertyDetailModalProps> = ({
                       className={`rounded-2xl border px-3.5 py-2.5 text-xs font-bold outline-none ${
                         darkMode
                           ? 'border-emerald-800 bg-[#071813] text-white'
-                          : 'border-emerald-200 bg-white text-[#0A1F18]'
+                          : 'border-emerald-200 bg-white text-[#0F172A]'
                       }`}
                     />
                     <input
@@ -463,7 +463,7 @@ export const PropertyDetailModal: React.FC<PropertyDetailModalProps> = ({
                       className={`rounded-2xl border px-3.5 py-2.5 text-xs font-bold outline-none ${
                         darkMode
                           ? 'border-emerald-800 bg-[#071813] text-white'
-                          : 'border-emerald-200 bg-white text-[#0A1F18]'
+                          : 'border-emerald-200 bg-white text-[#0F172A]'
                       }`}
                     />
                     <input
@@ -473,13 +473,13 @@ export const PropertyDetailModal: React.FC<PropertyDetailModalProps> = ({
                       className={`rounded-2xl border px-3.5 py-2.5 text-xs font-bold outline-none ${
                         darkMode
                           ? 'border-emerald-800 bg-[#071813] text-white'
-                          : 'border-emerald-200 bg-white text-[#0A1F18]'
+                          : 'border-emerald-200 bg-white text-[#0F172A]'
                       }`}
                     />
                   </div>
                   <button
                     type="submit"
-                    className="rounded-full bg-gradient-to-l from-emerald-400 to-green-400 px-6 py-2.5 text-xs font-extrabold text-emerald-950 shadow-sm hover:brightness-105 cursor-pointer"
+                    className="rounded-full bg-[#0A8746] hover:bg-[#08703A] px-6 py-2.5 text-xs font-extrabold text-white shadow-sm hover:brightness-105 cursor-pointer"
                   >
                     تأكيد حجز المعاينة
                   </button>
@@ -510,7 +510,7 @@ export const PropertyDetailModal: React.FC<PropertyDetailModalProps> = ({
           <button
             type="button"
             onClick={() => setShowBooking(true)}
-            className="inline-flex items-center gap-2 rounded-full bg-gradient-to-l from-emerald-400 via-green-400 to-emerald-300 px-6 py-2.5 text-sm font-extrabold text-emerald-950 shadow-md shadow-emerald-400/30 hover:brightness-105 cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-full bg-[#0A8746] hover:bg-[#08703A] px-6 py-2.5 text-sm font-extrabold text-white shadow-md shadow-[#0A8746]/30 hover:brightness-105 cursor-pointer"
           >
             <Calendar className="h-4 w-4" />
             <span>حجز معاينة ميدانية</span>

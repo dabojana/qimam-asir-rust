@@ -41,29 +41,30 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <header
-      className={`sticky top-0 z-[1100] border-b backdrop-blur-2xl transition-colors ${
+      className={`sticky top-0 z-[1100] border-b backdrop-blur-xl transition-colors ${
         darkMode
-          ? 'border-emerald-950/80 bg-[#071813]/90 text-emerald-50'
-          : 'border-emerald-950/[0.07] bg-white/88 text-[#0A1F18] shadow-[0_4px_24px_-12px_rgba(6,78,59,0.08)]'
+          ? 'border-emerald-950/80 bg-[#071813]/92 text-emerald-50'
+          : 'border-[#E5EFEA] bg-white/95 text-[#0F172A] shadow-[0_2px_14px_-8px_rgba(15,23,42,0.06)]'
       }`}
     >
       <div className="mx-auto flex h-[72px] max-w-[1440px] items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
-        {/* Brand */}
+        {/* Brand — Obsidian tile with Saudi Green mark matching reference */}
         <button
           type="button"
           onClick={() => onNavigate('home')}
           className="flex items-center gap-3 group shrink-0 text-right cursor-pointer"
         >
-          <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-300 via-emerald-400 to-green-500 text-emerald-950 shadow-md shadow-emerald-400/30 ring-1 ring-inset ring-white/50 transition-transform duration-300 group-hover:scale-105">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0B1F16] text-[#10B981] shadow-sm ring-1 ring-[#0A8746]/30 transition-transform duration-300 group-hover:scale-105">
             <Mountain className="h-5 w-5 stroke-[2.4]" />
           </div>
           <div className="leading-tight">
             <span className="font-display text-lg font-black tracking-tight block">
-              قمم عسير
+              <span className={darkMode ? 'text-white' : 'text-[#0F172A]'}>قمم </span>
+              <span className="text-[#0A8746] dark:text-emerald-400">عسير</span>
             </span>
             <span
               className={`text-[10px] font-bold block ${
-                darkMode ? 'text-emerald-300/75' : 'text-emerald-700/80'
+                darkMode ? 'text-emerald-300/75' : 'text-slate-500'
               }`}
             >
               منصة الذكاء العقاري المكاني
@@ -71,71 +72,69 @@ export const Navbar: React.FC<NavbarProps> = ({
           </div>
         </button>
 
-        {/* Center: 3-Page Dedicated Navigation Rail */}
-        <nav className="hidden md:flex items-center gap-2 shrink-0">
-          <div
-            className={`flex items-center gap-1 rounded-full border p-1 ${
-              darkMode
-                ? 'border-emerald-900/70 bg-emerald-950/60'
-                : 'border-emerald-200/80 bg-emerald-50/70'
+        {/* Center: Clean Horizontal Navigation with soft-mint active underline */}
+        <nav className="hidden md:flex items-center gap-1.5 shrink-0">
+          <button
+            type="button"
+            onClick={() => onNavigate('home')}
+            className={`whitespace-nowrap inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-extrabold transition-all cursor-pointer ${
+              activePage === 'home'
+                ? darkMode
+                  ? 'bg-emerald-900/60 text-emerald-300 border-b-2 border-emerald-400'
+                  : 'bg-[#EBF7F0] text-[#0A8746] border-b-2 border-[#0A8746]'
+                : darkMode
+                  ? 'text-emerald-100/75 hover:text-white hover:bg-emerald-950/60'
+                  : 'text-slate-600 hover:text-[#0A8746] hover:bg-[#F4FAF7]'
             }`}
           >
-            <button
-              type="button"
-              onClick={() => onNavigate('home')}
-              className={`whitespace-nowrap inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-sm font-extrabold transition-all cursor-pointer ${
-                activePage === 'home'
-                  ? 'bg-gradient-to-l from-emerald-400 to-green-400 text-emerald-950 shadow-sm shadow-emerald-400/35'
-                  : darkMode
-                    ? 'text-emerald-100/75 hover:text-white'
-                    : 'text-slate-600 hover:text-emerald-900'
-              }`}
-            >
-              <Map className="h-4 w-4" />
-              <span>الرئيسية والخريطة</span>
-            </button>
+            <Map className="h-4 w-4" />
+            <span>الرئيسية والخريطة</span>
+          </button>
 
-            <button
-              type="button"
-              onClick={() => onNavigate('properties')}
-              className={`whitespace-nowrap inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-sm font-extrabold transition-all cursor-pointer ${
-                activePage === 'properties'
-                  ? 'bg-gradient-to-l from-emerald-400 to-green-400 text-emerald-950 shadow-sm shadow-emerald-400/35'
-                  : darkMode
-                    ? 'text-emerald-100/75 hover:text-white'
-                    : 'text-slate-600 hover:text-emerald-900'
-              }`}
-            >
-              <Building2 className="h-4 w-4" />
-              <span>العقارات</span>
-            </button>
+          <button
+            type="button"
+            onClick={() => onNavigate('properties')}
+            className={`whitespace-nowrap inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-extrabold transition-all cursor-pointer ${
+              activePage === 'properties'
+                ? darkMode
+                  ? 'bg-emerald-900/60 text-emerald-300 border-b-2 border-emerald-400'
+                  : 'bg-[#EBF7F0] text-[#0A8746] border-b-2 border-[#0A8746]'
+                : darkMode
+                  ? 'text-emerald-100/75 hover:text-white hover:bg-emerald-950/60'
+                  : 'text-slate-600 hover:text-[#0A8746] hover:bg-[#F4FAF7]'
+            }`}
+          >
+            <Building2 className="h-4 w-4" />
+            <span>العقارات</span>
+          </button>
 
-            <button
-              type="button"
-              onClick={() => onNavigate('analytics')}
-              className={`whitespace-nowrap inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-sm font-extrabold transition-all cursor-pointer ${
-                activePage === 'analytics'
-                  ? 'bg-gradient-to-l from-emerald-400 to-green-400 text-emerald-950 shadow-sm shadow-emerald-400/35'
-                  : darkMode
-                    ? 'text-emerald-100/75 hover:text-white'
-                    : 'text-slate-600 hover:text-emerald-900'
-              }`}
-            >
-              <BarChart3 className="h-4 w-4" />
-              <span>التحليل والصفقات</span>
-              {compareCount > 0 && (
-                <span
-                  className={`tabular-nums rounded-full px-1.5 py-0.5 text-[10px] font-black leading-none ${
-                    activePage === 'analytics'
-                      ? 'bg-[#07261D] text-emerald-300'
-                      : 'bg-emerald-200/90 text-emerald-950 dark:bg-emerald-900 dark:text-emerald-200'
-                  }`}
-                >
-                  {compareCount}
-                </span>
-              )}
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => onNavigate('analytics')}
+            className={`whitespace-nowrap inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-extrabold transition-all cursor-pointer ${
+              activePage === 'analytics'
+                ? darkMode
+                  ? 'bg-emerald-900/60 text-emerald-300 border-b-2 border-emerald-400'
+                  : 'bg-[#EBF7F0] text-[#0A8746] border-b-2 border-[#0A8746]'
+                : darkMode
+                  ? 'text-emerald-100/75 hover:text-white hover:bg-emerald-950/60'
+                  : 'text-slate-600 hover:text-[#0A8746] hover:bg-[#F4FAF7]'
+            }`}
+          >
+            <BarChart3 className="h-4 w-4" />
+            <span>التحليل والصفقات</span>
+            {compareCount > 0 && (
+              <span
+                className={`tabular-nums rounded-full px-1.5 py-0.5 text-[10px] font-black leading-none ${
+                  activePage === 'analytics'
+                    ? 'bg-[#0A8746] text-white'
+                    : 'bg-[#EBF7F0] text-[#0A8746] dark:bg-emerald-900 dark:text-emerald-200'
+                }`}
+              >
+                {compareCount}
+              </span>
+            )}
+          </button>
         </nav>
 
         {/* Actions */}
@@ -183,13 +182,13 @@ export const Navbar: React.FC<NavbarProps> = ({
             {darkMode ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
           </button>
 
-          {/* Primary Light-Green AI Advisor CTA */}
+          {/* Primary Saudi-Green AI Advisor CTA */}
           <button
             type="button"
             onClick={onOpenAdvisor}
-            className="whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 sm:gap-2 rounded-full bg-gradient-to-l from-emerald-400 via-green-400 to-emerald-300 px-3 sm:px-5 py-2 text-xs sm:text-sm font-extrabold text-emerald-950 shadow-[0_8px_22px_-6px_rgba(52,211,153,0.65)] ring-1 ring-inset ring-white/50 transition-all hover:brightness-105 hover:shadow-[0_12px_28px_-6px_rgba(52,211,153,0.8)] active:scale-[0.98] cursor-pointer"
+            className="whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 sm:gap-2 rounded-xl bg-[#0A8746] px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-extrabold text-white shadow-[0_6px_18px_-6px_rgba(10,135,70,0.55)] transition-all hover:bg-[#08703A] active:scale-[0.98] cursor-pointer"
           >
-            <Sparkles className="h-4 w-4 stroke-[2.3]" />
+            <Sparkles className="h-4 w-4 stroke-[2.2]" />
             <span>المستشار الذكي</span>
           </button>
 
@@ -224,7 +223,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             }}
             className={`flex w-full items-center justify-between rounded-2xl px-4 py-2.5 text-sm font-extrabold ${
               activePage === 'home'
-                ? 'bg-emerald-100 text-emerald-950 dark:bg-emerald-900 dark:text-emerald-100'
+                ? 'bg-[#EBF7F0] text-[#0A8746] dark:bg-emerald-900 dark:text-emerald-100'
                 : 'text-slate-700 dark:text-emerald-100'
             }`}
           >
@@ -242,7 +241,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             }}
             className={`flex w-full items-center justify-between rounded-2xl px-4 py-2.5 text-sm font-extrabold ${
               activePage === 'properties'
-                ? 'bg-emerald-100 text-emerald-950 dark:bg-emerald-900 dark:text-emerald-100'
+                ? 'bg-[#EBF7F0] text-[#0A8746] dark:bg-emerald-900 dark:text-emerald-100'
                 : 'text-slate-700 dark:text-emerald-100'
             }`}
           >
@@ -260,7 +259,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             }}
             className={`flex w-full items-center justify-between rounded-2xl px-4 py-2.5 text-sm font-extrabold ${
               activePage === 'analytics'
-                ? 'bg-emerald-100 text-emerald-950 dark:bg-emerald-900 dark:text-emerald-100'
+                ? 'bg-[#EBF7F0] text-[#0A8746] dark:bg-emerald-900 dark:text-emerald-100'
                 : 'text-slate-700 dark:text-emerald-100'
             }`}
           >
@@ -269,7 +268,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               صفحة التحليل والصفقات
             </span>
             {compareCount > 0 && (
-              <span className="rounded-full bg-emerald-400 px-2 py-0.5 text-xs font-black text-emerald-950">
+              <span className="rounded-full bg-[#0A8746] px-2 py-0.5 text-xs font-black text-white">
                 {compareCount}
               </span>
             )}

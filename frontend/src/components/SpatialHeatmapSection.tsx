@@ -309,7 +309,7 @@ export const SpatialHeatmapSection: React.FC<SpatialHeatmapSectionProps> = ({
 
       const popupEl = document.createElement('div');
       popupEl.dir = 'rtl';
-      popupEl.className = 'bg-white text-[#0A1F18] overflow-hidden';
+      popupEl.className = 'bg-white text-[#0F172A] overflow-hidden';
       popupEl.innerHTML = `
         <div class="relative h-32 w-full bg-[#071A14] overflow-hidden">
           ${
@@ -338,7 +338,7 @@ export const SpatialHeatmapSection: React.FC<SpatialHeatmapSectionProps> = ({
         </div>
         <div class="p-4 space-y-2.5">
           <div>
-            <h4 class="font-display text-sm font-extrabold text-[#0A1F18] leading-snug">${prop.title}</h4>
+            <h4 class="font-display text-sm font-extrabold text-[#0F172A] leading-snug">${prop.title}</h4>
             <p class="text-xs text-slate-500 mt-0.5">${prop.district}</p>
           </div>
           <div class="flex items-baseline justify-between border-t border-emerald-100 pt-2">
@@ -356,7 +356,7 @@ export const SpatialHeatmapSection: React.FC<SpatialHeatmapSectionProps> = ({
             <button data-action="route" class="col-span-2 rounded-full bg-emerald-100 hover:bg-emerald-200 text-emerald-900 text-xs font-bold py-2 cursor-pointer transition-colors">المسار</button>
             <button data-action="compare" title="إضافة للمقارنة" class="col-span-1 rounded-full border ${
               isCompared
-                ? 'border-emerald-400 bg-emerald-400 text-emerald-950'
+                ? 'border-emerald-400 bg-emerald-400 text-white'
                 : 'border-emerald-200 bg-white text-slate-600 hover:bg-emerald-50'
             } text-xs font-bold py-2 cursor-pointer">${isCompared ? '✓' : '+'}</button>
           </div>
@@ -613,13 +613,13 @@ export const SpatialHeatmapSection: React.FC<SpatialHeatmapSectionProps> = ({
 
   const surfaceCard = darkMode
     ? 'bg-[#0B221B] border-emerald-900/70 text-emerald-50'
-    : 'bg-white border-emerald-950/[0.07] ring-1 ring-inset ring-white/80 text-[#0A1F18]';
+    : 'bg-white border-emerald-950/[0.07] ring-1 ring-inset ring-white/80 text-[#0F172A]';
 
   return (
     <section
       id="spatial-map"
       className={`asir-hero-mesh pt-8 pb-10 transition-colors ${
-        darkMode ? 'bg-[#061510]' : 'bg-[#F5FAF7]'
+        darkMode ? 'bg-[#061510]' : 'bg-[#F7FAF8]'
       }`}
     >
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
@@ -641,7 +641,7 @@ export const SpatialHeatmapSection: React.FC<SpatialHeatmapSectionProps> = ({
             <h1 className="font-display text-3xl font-black tracking-tight sm:text-4xl lg:text-[42px] lg:leading-[1.18]">
               خريطة عسير العقارية التفاعلية
               <br />
-              <span className="bg-gradient-to-l from-emerald-600 via-emerald-500 to-green-500 bg-clip-text text-transparent dark:from-emerald-300 dark:to-green-300">
+              <span className="text-[#0A8746] dark:from-emerald-300 dark:to-green-300">
                 وأدوات التحليل المكاني
               </span>
             </h1>
@@ -669,7 +669,7 @@ export const SpatialHeatmapSection: React.FC<SpatialHeatmapSectionProps> = ({
               className={`rounded-2xl border px-4 py-2.5 text-sm font-bold outline-none transition-colors cursor-pointer ${
                 darkMode
                   ? 'border-emerald-900 bg-[#071813] text-emerald-50'
-                  : 'border-emerald-100 bg-emerald-50/50 text-[#0A1F18] hover:bg-emerald-50'
+                  : 'border-emerald-100 bg-emerald-50/50 text-[#0F172A] hover:bg-emerald-50'
               }`}
             >
               <option value="all">كل محور عسير (6 مدن)</option>
@@ -687,7 +687,7 @@ export const SpatialHeatmapSection: React.FC<SpatialHeatmapSectionProps> = ({
               className={`rounded-2xl border px-4 py-2.5 text-sm font-bold outline-none transition-colors cursor-pointer ${
                 darkMode
                   ? 'border-emerald-900 bg-[#071813] text-emerald-50'
-                  : 'border-emerald-100 bg-emerald-50/50 text-[#0A1F18] hover:bg-emerald-50'
+                  : 'border-emerald-100 bg-emerald-50/50 text-[#0F172A] hover:bg-emerald-50'
               }`}
             >
               <option value="all">جميع أنواع العقار</option>
@@ -737,7 +737,7 @@ export const SpatialHeatmapSection: React.FC<SpatialHeatmapSectionProps> = ({
               <button
                 type="button"
                 onClick={() => setMapLayout('split')}
-                className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-l from-emerald-400 to-green-400 px-4 py-1.5 text-xs font-extrabold text-emerald-950 shadow-sm hover:brightness-105 transition-all cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#0A8746] hover:bg-[#08703A] px-4 py-1.5 text-xs font-extrabold text-white shadow-sm hover:brightness-105 transition-all cursor-pointer"
               >
                 <PanelLeftOpen className="h-3.5 w-3.5" />
                 <span>إظهار الخريطة</span>
@@ -751,7 +751,7 @@ export const SpatialHeatmapSection: React.FC<SpatialHeatmapSectionProps> = ({
                   }
                   className={`inline-flex items-center gap-1.5 rounded-full border px-4 py-1.5 text-xs font-extrabold transition-all cursor-pointer ${
                     mapLayout === 'expanded'
-                      ? 'border-emerald-400 bg-gradient-to-l from-emerald-400 to-green-400 text-emerald-950 shadow-sm'
+                      ? 'border-[#0A8746] bg-[#0A8746] hover:bg-[#08703A] text-white shadow-sm'
                       : darkMode
                         ? 'border-emerald-800 bg-[#0B221B] text-emerald-100 hover:bg-emerald-950'
                         : 'border-emerald-200/90 bg-white text-emerald-900 hover:bg-emerald-50'
@@ -811,7 +811,7 @@ export const SpatialHeatmapSection: React.FC<SpatialHeatmapSectionProps> = ({
                     onClick={() => handleCityQuickSelect('all')}
                     className={`rounded-full px-3.5 py-1.5 text-xs font-extrabold transition-all cursor-pointer ${
                       selectedCity === 'all'
-                        ? 'bg-gradient-to-l from-emerald-400 to-green-400 text-emerald-950 shadow-sm shadow-emerald-400/35'
+                        ? 'bg-[#0A8746] hover:bg-[#08703A] text-white shadow-sm shadow-[#0A8746]/30'
                         : 'text-slate-600 hover:bg-emerald-50 hover:text-emerald-800'
                     }`}
                   >
@@ -824,7 +824,7 @@ export const SpatialHeatmapSection: React.FC<SpatialHeatmapSectionProps> = ({
                       onClick={() => handleCityQuickSelect(city.id)}
                       className={`rounded-full px-3 py-1.5 text-xs font-bold transition-all cursor-pointer ${
                         selectedCity === city.id
-                          ? 'bg-gradient-to-l from-emerald-400 to-green-400 text-emerald-950 shadow-sm shadow-emerald-400/35'
+                          ? 'bg-[#0A8746] hover:bg-[#08703A] text-white shadow-sm shadow-[#0A8746]/30'
                           : 'text-slate-600 hover:bg-emerald-50 hover:text-emerald-800'
                       }`}
                     >
@@ -886,7 +886,7 @@ export const SpatialHeatmapSection: React.FC<SpatialHeatmapSectionProps> = ({
                       onClick={() => setBaseStyle(s.id)}
                       className={`rounded-full px-3 py-1 text-xs font-extrabold transition-all cursor-pointer ${
                         baseStyle === s.id
-                          ? 'bg-gradient-to-l from-emerald-400 to-green-400 text-emerald-950 shadow-xs'
+                          ? 'bg-[#0A8746] hover:bg-[#08703A] text-white shadow-xs'
                           : 'text-slate-600 hover:bg-emerald-50'
                       }`}
                     >
@@ -1049,7 +1049,7 @@ export const SpatialHeatmapSection: React.FC<SpatialHeatmapSectionProps> = ({
                         {focusedProperty.title}
                       </h3>
                     </div>
-                    <span className="shrink-0 rounded-full bg-gradient-to-l from-emerald-400 to-green-300 px-3 py-1 text-xs font-black text-emerald-950 tabular-nums shadow">
+                    <span className="shrink-0 rounded-full bg-[#0A8746] px-3 py-1 text-xs font-black text-white tabular-nums shadow">
                       {formatShortPrice(focusedProperty.price)}
                     </span>
                   </div>
@@ -1068,7 +1068,7 @@ export const SpatialHeatmapSection: React.FC<SpatialHeatmapSectionProps> = ({
                   <button
                     type="button"
                     onClick={() => onOpenDetail(focusedProperty)}
-                    className="inline-flex items-center gap-1.5 rounded-full bg-[#07261D] px-4 py-1.5 text-xs font-bold text-white transition-all hover:bg-[#0B3A2C] cursor-pointer dark:bg-emerald-400 dark:text-emerald-950 dark:hover:bg-emerald-300"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-[#07261D] px-4 py-1.5 text-xs font-bold text-white transition-all hover:bg-[#0B3A2C] cursor-pointer dark:bg-emerald-400 dark:text-white dark:hover:bg-emerald-300"
                   >
                     <span>تفاصيل العقار</span>
                     <ArrowLeft className="h-3.5 w-3.5" />
@@ -1101,7 +1101,7 @@ export const SpatialHeatmapSection: React.FC<SpatialHeatmapSectionProps> = ({
                     className={`flex flex-col items-center justify-center gap-1 rounded-2xl py-2 text-[11px] font-extrabold transition-all cursor-pointer ${
                       active
                         ? darkMode
-                          ? 'bg-gradient-to-l from-emerald-400 to-green-400 text-emerald-950 shadow-sm'
+                          ? 'bg-[#0A8746] hover:bg-[#08703A] text-white shadow-sm'
                           : 'bg-white text-emerald-800 shadow-sm ring-1 ring-emerald-200/90'
                         : darkMode
                           ? 'text-emerald-200/60 hover:text-emerald-100'
@@ -1222,7 +1222,7 @@ export const SpatialHeatmapSection: React.FC<SpatialHeatmapSectionProps> = ({
                           }
                           className={`inline-flex items-center gap-1 rounded-full border px-3 py-1.5 text-[11px] font-bold transition-all cursor-pointer ${
                             activePoiCategory === cat.id
-                              ? 'border-emerald-400 bg-gradient-to-l from-emerald-400 to-green-400 text-emerald-950 shadow-xs'
+                              ? 'border-[#0A8746] bg-[#0A8746] hover:bg-[#08703A] text-white shadow-xs'
                               : darkMode
                                 ? 'border-emerald-900 bg-emerald-950/50 text-emerald-100 hover:border-emerald-700'
                                 : 'border-emerald-200/80 bg-white text-slate-700 hover:bg-emerald-50'
@@ -1444,7 +1444,7 @@ export const SpatialHeatmapSection: React.FC<SpatialHeatmapSectionProps> = ({
                     <button
                       type="button"
                       onClick={handleQuickCityScan}
-                      className="rounded-full bg-gradient-to-l from-emerald-400 to-green-400 px-3 py-2.5 text-xs font-extrabold text-emerald-950 shadow-sm hover:brightness-105 transition-all cursor-pointer"
+                      className="rounded-full bg-[#0A8746] hover:bg-[#08703A] px-3 py-2.5 text-xs font-extrabold text-white shadow-sm hover:brightness-105 transition-all cursor-pointer"
                     >
                       مسح حول {focusedProperty?.cityName ?? 'أبها'} الآن
                     </button>
@@ -1576,7 +1576,7 @@ export const SpatialHeatmapSection: React.FC<SpatialHeatmapSectionProps> = ({
                             {prop.title}
                           </div>
                           <div className="mt-1 flex items-center gap-2 text-[11px] text-slate-500 tabular-nums">
-                            <span className="font-extrabold text-[#0A1F18] dark:text-white">
+                            <span className="font-extrabold text-[#0F172A] dark:text-white">
                               {formatShortPrice(prop.price)}
                             </span>
                             <span>·</span>
@@ -1595,7 +1595,7 @@ export const SpatialHeatmapSection: React.FC<SpatialHeatmapSectionProps> = ({
                           title="إضافة للمقارنة"
                           className={`rounded-full border p-2 text-[10px] font-bold cursor-pointer transition-colors ${
                             inCompare
-                              ? 'border-emerald-400 bg-emerald-400 text-emerald-950'
+                              ? 'border-emerald-400 bg-emerald-400 text-white'
                               : 'border-emerald-200 bg-white text-slate-600 hover:bg-emerald-50 dark:border-emerald-800 dark:bg-emerald-950 dark:text-emerald-200'
                           }`}
                         >

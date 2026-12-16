@@ -162,7 +162,7 @@ export const InnovativeToolsSection: React.FC<InnovativeToolsSectionProps> = ({
 
   const cardClass = darkMode
     ? 'border-emerald-900/70 bg-[#0B221B] text-emerald-50'
-    : 'border-emerald-950/[0.07] bg-white ring-1 ring-inset ring-white text-[#0A1F18]';
+    : 'border-emerald-950/[0.07] bg-white ring-1 ring-inset ring-white text-[#0F172A]';
 
   const handleCopyMemo = () => {
     navigator.clipboard?.writeText(
@@ -213,7 +213,7 @@ export const InnovativeToolsSection: React.FC<InnovativeToolsSectionProps> = ({
                     onClick={() => setSimCityId(c.id)}
                     className={`rounded-full px-3.5 py-1.5 text-xs font-extrabold transition-all cursor-pointer ${
                       simCityId === c.id
-                        ? 'bg-gradient-to-l from-emerald-400 to-green-400 text-emerald-950 shadow-sm'
+                        ? 'bg-[#0A8746] hover:bg-[#08703A] text-white shadow-sm'
                         : darkMode
                           ? 'bg-emerald-950 text-emerald-200 hover:bg-emerald-900'
                           : 'bg-emerald-50/70 text-slate-600 hover:bg-emerald-100/70'
@@ -368,7 +368,7 @@ export const InnovativeToolsSection: React.FC<InnovativeToolsSectionProps> = ({
                     className={`w-full rounded-2xl border px-4 py-2.5 text-sm font-bold outline-none ${
                       darkMode
                         ? 'border-emerald-900 bg-[#071813] text-emerald-50'
-                        : 'border-emerald-200/80 bg-[#F4FBF7] text-[#0A1F18]'
+                        : 'border-emerald-200/80 bg-[#F4FBF7] text-[#0F172A]'
                     }`}
                   >
                     {DISTRICT_ZONES.map((z) => (
@@ -393,7 +393,7 @@ export const InnovativeToolsSection: React.FC<InnovativeToolsSectionProps> = ({
                       className={`w-full rounded-2xl border px-4 py-2.5 text-sm font-bold tabular-nums outline-none ${
                         darkMode
                           ? 'border-emerald-900 bg-[#071813] text-emerald-50'
-                          : 'border-emerald-200/80 bg-[#F4FBF7] text-[#0A1F18]'
+                          : 'border-emerald-200/80 bg-[#F4FBF7] text-[#0F172A]'
                       }`}
                     />
                   </div>
@@ -410,13 +410,13 @@ export const InnovativeToolsSection: React.FC<InnovativeToolsSectionProps> = ({
                       className={`w-full rounded-2xl border px-4 py-2.5 text-sm font-bold tabular-nums outline-none ${
                         darkMode
                           ? 'border-emerald-900 bg-[#071813] text-emerald-50'
-                          : 'border-emerald-200/80 bg-[#F4FBF7] text-[#0A1F18]'
+                          : 'border-emerald-200/80 bg-[#F4FBF7] text-[#0F172A]'
                       }`}
                     />
                   </div>
                 </div>
 
-                <label className="flex items-start gap-2.5 rounded-2xl border border-emerald-200/80 bg-emerald-50/70 p-3.5 text-xs font-bold text-emerald-950 cursor-pointer dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-100">
+                <label className="flex items-start gap-2.5 rounded-2xl border border-[#D7E9DF] bg-[#EBF7F0] p-3.5 text-xs font-bold text-[#0F172A] cursor-pointer dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-100">
                   <input
                     type="checkbox"
                     checked={isFirstHome}
@@ -440,7 +440,7 @@ export const InnovativeToolsSection: React.FC<InnovativeToolsSectionProps> = ({
                   <span
                     className={`rounded-full px-3 py-0.5 text-[11px] font-extrabold ${
                       valuation.verdictTone === 'great'
-                        ? 'bg-emerald-200/80 text-emerald-950'
+                        ? 'bg-[#0A8746] text-white'
                         : valuation.verdictTone === 'high'
                           ? 'bg-amber-100 text-amber-800'
                           : 'bg-emerald-100 text-emerald-900'
@@ -477,9 +477,9 @@ export const InnovativeToolsSection: React.FC<InnovativeToolsSectionProps> = ({
               <button
                 type="button"
                 onClick={() => setShowMemo(true)}
-                className="flex w-full items-center justify-center gap-2 rounded-full bg-[#07261D] py-3.5 text-sm font-bold text-white shadow-sm transition-all hover:bg-[#0C3C2E] cursor-pointer dark:bg-gradient-to-l dark:from-emerald-400 dark:to-green-400 dark:text-emerald-950 dark:font-extrabold"
+                className="flex w-full items-center justify-center gap-2 rounded-full bg-[#07261D] py-3.5 text-sm font-bold text-white shadow-sm transition-all hover:bg-[#0C3C2E] cursor-pointer dark:bg-gradient-to-l dark:from-emerald-400 dark:to-green-400 dark:text-white dark:font-extrabold"
               >
-                <Sparkles className="h-4 w-4 text-emerald-300 dark:text-emerald-950" />
+                <Sparkles className="h-4 w-4 text-emerald-300 dark:text-white" />
                 <span>إصدار مذكرة تثمين ونصيحة تفاوض بالذكاء الاصطناعي</span>
               </button>
 
@@ -556,7 +556,7 @@ export const InnovativeToolsSection: React.FC<InnovativeToolsSectionProps> = ({
                   className={`w-full rounded-2xl border px-4 py-2.5 text-sm font-bold tabular-nums outline-none ${
                     darkMode
                       ? 'border-emerald-900 bg-[#071813] text-emerald-50'
-                      : 'border-emerald-200/80 bg-white text-[#0A1F18]'
+                      : 'border-emerald-200/80 bg-white text-[#0F172A]'
                   }`}
                 />
               </div>
@@ -572,7 +572,7 @@ export const InnovativeToolsSection: React.FC<InnovativeToolsSectionProps> = ({
                   className={`w-full rounded-2xl border px-4 py-2.5 text-sm font-bold tabular-nums outline-none ${
                     darkMode
                       ? 'border-emerald-900 bg-[#071813] text-emerald-50'
-                      : 'border-emerald-200/80 bg-white text-[#0A1F18]'
+                      : 'border-emerald-200/80 bg-white text-[#0F172A]'
                   }`}
                 />
               </div>
@@ -588,7 +588,7 @@ export const InnovativeToolsSection: React.FC<InnovativeToolsSectionProps> = ({
                   className={`w-full rounded-2xl border px-4 py-2.5 text-sm font-bold tabular-nums outline-none ${
                     darkMode
                       ? 'border-emerald-900 bg-[#071813] text-emerald-50'
-                      : 'border-emerald-200/80 bg-white text-[#0A1F18]'
+                      : 'border-emerald-200/80 bg-white text-[#0F172A]'
                   }`}
                 />
               </div>
@@ -602,7 +602,7 @@ export const InnovativeToolsSection: React.FC<InnovativeToolsSectionProps> = ({
                   className={`w-full rounded-2xl border px-4 py-2.5 text-sm font-bold outline-none ${
                     darkMode
                       ? 'border-emerald-900 bg-[#071813] text-emerald-50'
-                      : 'border-emerald-200/80 bg-white text-[#0A1F18]'
+                      : 'border-emerald-200/80 bg-white text-[#0F172A]'
                   }`}
                 >
                   {[10, 15, 20, 25, 30].map((y) => (

@@ -23,7 +23,7 @@ export const MojTickerAndElevation: React.FC<MojTickerAndElevationProps> = ({
           className={`asir-card grid grid-cols-1 gap-4 border p-5 sm:grid-cols-2 lg:grid-cols-4 ${
             darkMode
               ? 'border-emerald-900/70 bg-[#0B221B] text-emerald-50'
-              : 'border-emerald-950/[0.07] bg-white ring-1 ring-inset ring-white text-[#0A1F18]'
+              : 'border-emerald-950/[0.07] bg-white ring-1 ring-inset ring-white text-[#0F172A]'
           }`}
         >
           <div className="flex items-center justify-between gap-3 sm:border-l sm:border-emerald-100 sm:pl-4 dark:sm:border-emerald-900/70">
@@ -94,7 +94,7 @@ export const MojTickerAndElevation: React.FC<MojTickerAndElevationProps> = ({
           className={`asir-card border p-6 ${
             darkMode
               ? 'border-emerald-900/70 bg-[#0B221B] text-emerald-50'
-              : 'border-emerald-950/[0.07] bg-white ring-1 ring-inset ring-white text-[#0A1F18]'
+              : 'border-emerald-950/[0.07] bg-white ring-1 ring-inset ring-white text-[#0F172A]'
           }`}
         >
           <div className="mb-5 flex flex-wrap items-center justify-between gap-3">

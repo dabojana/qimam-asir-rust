@@ -131,13 +131,13 @@ export const MojLiveDashboard: React.FC<MojLiveDashboardProps> = ({ darkMode }) 
 
   const cardClass = darkMode
     ? 'border-emerald-900/70 bg-[#0B221B] text-emerald-50'
-    : 'border-emerald-950/[0.07] bg-white ring-1 ring-inset ring-white text-[#0A1F18]';
+    : 'border-emerald-950/[0.07] bg-white ring-1 ring-inset ring-white text-[#0F172A]';
 
   return (
     <section
       id="moj-indicator"
       className={`py-14 border-t transition-colors ${
-        darkMode ? 'border-emerald-950 bg-[#061510]' : 'border-emerald-950/[0.06] bg-[#F5FAF7]'
+        darkMode ? 'border-emerald-950 bg-[#061510]' : 'border-emerald-950/[0.06] bg-[#F7FAF8]'
       }`}
     >
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 space-y-6">
@@ -183,7 +183,7 @@ export const MojLiveDashboard: React.FC<MojLiveDashboardProps> = ({ darkMode }) 
             <button
               type="button"
               onClick={simulateFreshDeal}
-              className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-l from-emerald-400 to-green-400 px-4 py-2 text-xs font-extrabold text-emerald-950 shadow-sm shadow-emerald-400/35 hover:brightness-105 transition-all cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#0A8746] hover:bg-[#08703A] px-4 py-2 text-xs font-extrabold text-white shadow-sm shadow-[#0A8746]/30 hover:brightness-105 transition-all cursor-pointer"
             >
               <RefreshCw className={`h-3.5 w-3.5 ${isRefreshing ? 'animate-spin' : ''}`} />
               <span>تحديث لحظي</span>
@@ -215,7 +215,7 @@ export const MojLiveDashboard: React.FC<MojLiveDashboardProps> = ({ darkMode }) 
                     borderRadius: '16px',
                     border: '1px solid #a7f3d0',
                     backgroundColor: darkMode ? '#071813' : '#ffffff',
-                    color: darkMode ? '#ecfdf5' : '#0a1f18',
+                    color: darkMode ? '#ecfdf5' : '#0F172A',
                     direction: 'rtl',
                   }}
                 />
@@ -282,7 +282,7 @@ export const MojLiveDashboard: React.FC<MojLiveDashboardProps> = ({ darkMode }) 
                 onClick={() => setFilterCity('all')}
                 className={`rounded-full px-3.5 py-1.5 text-xs font-extrabold transition-all cursor-pointer ${
                   filterCity === 'all'
-                    ? 'bg-gradient-to-l from-emerald-400 to-green-400 text-emerald-950 shadow-xs'
+                    ? 'bg-[#0A8746] hover:bg-[#08703A] text-white shadow-xs'
                     : darkMode
                       ? 'bg-emerald-950 text-emerald-200 hover:bg-emerald-900'
                       : 'bg-emerald-50/70 text-slate-600 hover:bg-emerald-100/70'
@@ -297,7 +297,7 @@ export const MojLiveDashboard: React.FC<MojLiveDashboardProps> = ({ darkMode }) 
                   onClick={() => setFilterCity(c.id)}
                   className={`rounded-full px-3.5 py-1.5 text-xs font-extrabold transition-all cursor-pointer ${
                     filterCity === c.id
-                      ? 'bg-gradient-to-l from-emerald-400 to-green-400 text-emerald-950 shadow-xs'
+                      ? 'bg-[#0A8746] hover:bg-[#08703A] text-white shadow-xs'
                       : darkMode
                         ? 'bg-emerald-950 text-emerald-200 hover:bg-emerald-900'
                         : 'bg-emerald-50/70 text-slate-600 hover:bg-emerald-100/70'

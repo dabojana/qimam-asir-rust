@@ -149,7 +149,7 @@ export default function App() {
     <div
       dir="rtl"
       className={`min-h-screen transition-colors ${
-        darkMode ? 'dark bg-[#061510] text-emerald-50' : 'bg-[#F5FAF7] text-[#0A1F18]'
+        darkMode ? 'dark bg-[#061510] text-emerald-50' : 'bg-[#F7FAF8] text-[#0F172A]'
       }`}
     >
       <Navbar
@@ -230,7 +230,7 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => navigateTo('properties')}
-                      className="inline-flex items-center gap-2 rounded-full bg-gradient-to-l from-emerald-400 via-green-400 to-emerald-300 px-6 py-3 text-sm font-extrabold text-emerald-950 shadow-md shadow-emerald-400/35 hover:brightness-105 transition-all cursor-pointer"
+                      className="inline-flex items-center gap-2 rounded-full bg-[#0A8746] hover:bg-[#08703A] px-6 py-3 text-sm font-extrabold text-white shadow-md shadow-[#0A8746]/30 hover:brightness-105 transition-all cursor-pointer"
                     >
                       <Building2 className="h-4 w-4" />
                       <span>افتح صفحة العقارات</span>
@@ -314,7 +314,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => navigateTo('analytics', 'compare')}
-                  className="whitespace-nowrap inline-flex items-center gap-1.5 rounded-full bg-gradient-to-l from-emerald-400 to-green-400 px-4 py-1.5 text-xs font-extrabold text-emerald-950 hover:brightness-105 transition-all cursor-pointer"
+                  className="whitespace-nowrap inline-flex items-center gap-1.5 rounded-full bg-[#0A8746] hover:bg-[#08703A] px-4 py-1.5 text-xs font-extrabold text-white hover:brightness-105 transition-all cursor-pointer"
                 >
                   <span>عرض المقارنة والتحليل</span>
                   <ArrowLeft className="h-3.5 w-3.5" />
@@ -373,7 +373,7 @@ export default function App() {
           <div className="grid grid-cols-1 gap-8 md:grid-cols-12">
             <div className="md:col-span-5 space-y-3.5">
               <div className="flex items-center gap-3 text-white">
-                <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-300 via-emerald-400 to-green-500 text-emerald-950 shadow-md">
+                <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#0B1F16] text-white shadow-md">
                   <Mountain className="h-5 w-5 stroke-[2.4]" />
                 </div>
                 <span className="font-display text-xl font-black">قمم عسير العقارية</span>
@@ -451,7 +451,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => handleOpenAdvisor()}
-                  className="inline-flex items-center gap-2 rounded-full bg-gradient-to-l from-emerald-400 via-green-400 to-emerald-300 px-5 py-2.5 text-xs font-extrabold text-emerald-950 shadow-md shadow-emerald-400/25 hover:brightness-105 transition-all cursor-pointer"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#0A8746] hover:bg-[#08703A] px-5 py-2.5 text-xs font-extrabold text-white shadow-md shadow-[#0A8746]/25 hover:brightness-105 transition-all cursor-pointer"
                 >
                   <Sparkles className="h-4 w-4" />
                   <span>ابدأ المحادثة الذكية</span>

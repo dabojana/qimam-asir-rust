@@ -93,7 +93,7 @@ export const LiveAsirClimateAndWikiSection: React.FC<LiveAsirClimateAndWikiSecti
 
   const cardSurface = darkMode
     ? 'border-emerald-900/70 bg-[#0B221B] text-emerald-50'
-    : 'border-emerald-950/[0.07] bg-white ring-1 ring-inset ring-white text-[#0A1F18]';
+    : 'border-emerald-950/[0.07] bg-white ring-1 ring-inset ring-white text-[#0F172A]';
 
   const subtleBox = darkMode
     ? 'border-emerald-900/70 bg-[#081A14]'
@@ -114,7 +114,7 @@ export const LiveAsirClimateAndWikiSection: React.FC<LiveAsirClimateAndWikiSecti
                   onClick={() => onSelectCity(c.id)}
                   className={`rounded-full border px-3.5 py-1 text-xs font-extrabold transition-all cursor-pointer ${
                     active
-                      ? 'border-emerald-400 bg-gradient-to-l from-emerald-400 to-green-400 text-emerald-950 shadow-sm'
+                      ? 'border-[#0A8746] bg-[#0A8746] hover:bg-[#08703A] text-white shadow-sm'
                       : darkMode
                         ? 'border-emerald-900 bg-[#0B221B] text-emerald-100/80 hover:border-emerald-700'
                         : 'border-emerald-200/80 bg-white text-slate-600 hover:border-emerald-400 hover:bg-emerald-50'
@@ -211,7 +211,7 @@ export const LiveAsirClimateAndWikiSection: React.FC<LiveAsirClimateAndWikiSecti
                   className={`rounded-2xl border p-4 text-xs leading-relaxed ${
                     darkMode
                       ? 'border-emerald-800/80 bg-emerald-950/50 text-emerald-100/85'
-                      : 'border-emerald-200/80 bg-emerald-50/70 text-emerald-950'
+                      : 'border-[#D7E9DF] bg-[#EBF7F0] text-[#0F172A]'
                   }`}
                 >
                   <div className="mb-2 flex flex-wrap items-center gap-4 font-bold tabular-nums">

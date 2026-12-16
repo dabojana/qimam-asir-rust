@@ -30,7 +30,7 @@ export const AnalyticsPageHeader: React.FC<AnalyticsPageHeaderProps> = ({
       className={`asir-hero-mesh pt-8 pb-6 border-b transition-colors ${
         darkMode
           ? 'border-emerald-950 bg-[#061510]'
-          : 'border-emerald-950/[0.06] bg-[#F5FAF7]'
+          : 'border-emerald-950/[0.06] bg-[#F7FAF8]'
       }`}
     >
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
@@ -59,7 +59,7 @@ export const AnalyticsPageHeader: React.FC<AnalyticsPageHeaderProps> = ({
             <h1 className="font-display text-3xl font-black tracking-tight sm:text-4xl lg:leading-[1.2]">
               مركز التحليل العقاري، الصفقات الحية
               <br />
-              <span className="bg-gradient-to-l from-emerald-600 via-emerald-500 to-green-500 bg-clip-text text-transparent dark:from-emerald-300 dark:to-green-300">
+              <span className="text-[#0A8746] dark:from-emerald-300 dark:to-green-300">
                 ومصفوفة المقارنة والأدوات الذكية
               </span>
             </h1>
@@ -84,7 +84,7 @@ export const AnalyticsPageHeader: React.FC<AnalyticsPageHeaderProps> = ({
             <button
               type="button"
               onClick={onOpenAdvisor}
-              className="inline-flex items-center gap-2 rounded-full bg-gradient-to-l from-emerald-400 to-green-400 px-5 py-2.5 text-sm font-extrabold text-emerald-950 shadow-md shadow-emerald-400/30 hover:brightness-105 transition-all cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-full bg-[#0A8746] hover:bg-[#08703A] px-5 py-2.5 text-sm font-extrabold text-white shadow-md shadow-[#0A8746]/30 hover:brightness-105 transition-all cursor-pointer"
             >
               <Sparkles className="h-4 w-4" />
               <span>تحليل مخصص بالذكاء الاصطناعي</span>
