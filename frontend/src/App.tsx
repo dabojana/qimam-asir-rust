@@ -309,7 +309,7 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => navigateTo('analytics', 'moj-indicator')}
-                      className="inline-flex items-center gap-2 rounded-full bg-[#07261D] px-6 py-3 text-sm font-bold text-white shadow-sm hover:bg-[#0C3C2E] transition-all cursor-pointer"
+                      className="inline-flex items-center gap-2 rounded-full bg-[#0A8746] px-6 py-3 text-sm font-bold text-white shadow-sm hover:bg-[#08703A] transition-all cursor-pointer"
                     >
                       <Activity className="h-4 w-4 text-emerald-300" />
                       <span>افتح صفحة التحليل والصفقات</span>
@@ -349,9 +349,9 @@ export default function App() {
 
           {compareIds.length > 0 && (
             <div className="fixed bottom-5 left-1/2 z-[900] -translate-x-1/2 px-4">
-              <div className="flex items-center gap-3 rounded-full border border-emerald-400/40 bg-[#07261D]/95 px-5 py-2.5 text-white shadow-[0_18px_40px_-10px_rgba(6,78,59,0.55)] backdrop-blur-xl">
-                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-200 whitespace-nowrap">
-                  <GitCompareArrows className="h-4 w-4 text-emerald-400" />
+              <div className="flex items-center gap-3 rounded-full border border-[#C6E8D5] bg-white/95 px-5 py-2.5 text-[#0F172A] shadow-[0_18px_40px_-10px_rgba(10,135,70,0.28)] backdrop-blur-xl">
+                <span className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#0A8746] whitespace-nowrap">
+                  <GitCompareArrows className="h-4 w-4 text-[#0A8746]" />
                   <span className="tabular-nums">{compareIds.length} عقار في المقارنة</span>
                 </span>
                 <button
@@ -436,7 +436,7 @@ export default function App() {
           <div className="grid grid-cols-1 gap-8 md:grid-cols-12">
             <div className="md:col-span-5 space-y-3.5">
               <div className="flex items-center gap-3 text-white">
-                <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#0B1F16] text-white shadow-md">
+                <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-[#0A8746] to-[#16A34A] text-white shadow-md">
                   <Mountain className="h-5 w-5 stroke-[2.4]" />
                 </div>
                 <span className="font-display text-xl font-black">قمم عسير العقارية</span>

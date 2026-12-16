@@ -336,16 +336,16 @@ export const SpatialHeatmapSection: React.FC<SpatialHeatmapSectionProps> = ({
                 </div>`
           }
           <div class="absolute inset-0 bg-gradient-to-t from-[#061A14]/85 via-transparent to-transparent"></div>
-          <span class="absolute bottom-2 right-2 rounded-full bg-[#061A14]/80 border border-emerald-400/30 backdrop-blur px-2.5 py-0.5 text-[11px] font-bold text-emerald-100">
+          <span class="absolute bottom-2 right-2 rounded-full bg-white/95 border border-[#C6E8D5] backdrop-blur px-2.5 py-0.5 text-[11px] font-extrabold text-[#0A8746] shadow-sm">
             ${prop.cityName} · ارتفاع ${prop.elevationM.toLocaleString('en-US')}م
           </span>
           ${
             cityW
-              ? `<span class="absolute top-2 right-2 inline-flex items-center gap-1.5 rounded-full bg-[#062E23]/88 border border-emerald-300/45 backdrop-blur-md px-2.5 py-1 text-[10px] font-extrabold text-emerald-50 tabular-nums shadow">
+              ? `<span class="absolute top-2 right-2 inline-flex items-center gap-1.5 rounded-full bg-white/95 border border-[#C6E8D5] backdrop-blur-md px-2.5 py-1 text-[10px] font-extrabold text-[#0A8746] tabular-nums shadow-sm">
                   <span>${cityW.weatherEmoji} ${cityW.temperatureC}°م</span>
-                  <span class="text-emerald-300/60">|</span>
+                  <span class="text-[#A7DFC0]">|</span>
                   <span>🌫️ ${cityW.fogIndexPct}%</span>
-                  <span class="text-emerald-300/60">|</span>
+                  <span class="text-[#A7DFC0]">|</span>
                   <span>🍃 AQI ${cityW.europeanAqi}</span>
                 </span>`
               : ''
@@ -371,7 +371,7 @@ export const SpatialHeatmapSection: React.FC<SpatialHeatmapSectionProps> = ({
             <span class="rounded-lg bg-[#EFF6FF] text-[#1D4ED8] px-2 py-1 text-center" dir="ltr">❄️ ${seasons.winterRange}</span>
           </div>
           <div class="grid grid-cols-5 gap-1.5 pt-1">
-            <button data-action="detail" class="col-span-2 rounded-full bg-[#07261D] hover:bg-[#0B3A2C] text-white text-xs font-bold py-2 cursor-pointer transition-colors">التفاصيل</button>
+            <button data-action="detail" class="col-span-2 rounded-full bg-[#0A8746] hover:bg-[#08703A] text-white text-xs font-bold py-2 cursor-pointer transition-colors">التفاصيل</button>
             <button data-action="route" class="col-span-2 rounded-full bg-emerald-100 hover:bg-emerald-200 text-emerald-900 text-xs font-bold py-2 cursor-pointer transition-colors">المسار</button>
             <button data-action="compare" title="إضافة للمقارنة" class="col-span-1 rounded-full border ${
               isCompared
@@ -691,9 +691,9 @@ export const SpatialHeatmapSection: React.FC<SpatialHeatmapSectionProps> = ({
             <button
               type="button"
               onClick={() => onOpenPropertiesPage?.()}
-              className="inline-flex items-center gap-2 rounded-2xl bg-[#07261D] px-5 py-2.5 text-sm font-bold text-white shadow-sm transition-all hover:bg-[#0B3A2C] active:scale-[0.98] cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-2xl bg-[#0A8746] px-5 py-2.5 text-sm font-bold text-white shadow-sm transition-all hover:bg-[#08703A] active:scale-[0.98] cursor-pointer"
             >
-              <Search className="h-4 w-4 text-emerald-300" />
+              <Search className="h-4 w-4 text-white" />
               <span className="tabular-nums">استعراض العقارات ({properties.length})</span>
             </button>
 
@@ -727,7 +727,7 @@ export const SpatialHeatmapSection: React.FC<SpatialHeatmapSectionProps> = ({
               onClick={() => setBubbleWeatherMode('live')}
               className={`rounded-xl px-3 py-1.5 text-xs font-extrabold transition-all cursor-pointer ${
                 bubbleWeatherMode === 'live'
-                  ? 'bg-[#0B1F16] text-white shadow-sm'
+                  ? 'bg-[#0A8746] text-white shadow-sm'
                   : 'text-slate-600 hover:bg-[#F4FAF7] dark:text-emerald-200/75'
               }`}
             >
@@ -896,11 +896,11 @@ export const SpatialHeatmapSection: React.FC<SpatialHeatmapSectionProps> = ({
                     onClick={() => setShowHeatmap((v) => !v)}
                     className={`inline-flex items-center gap-1 rounded-full px-3.5 py-1.5 text-xs font-bold transition-all cursor-pointer ${
                       showHeatmap
-                        ? 'bg-[#07261D] text-white shadow-sm'
+                        ? 'bg-[#0A8746] text-white shadow-sm'
                         : 'bg-slate-100 text-slate-600 hover:bg-emerald-50'
                     }`}
                   >
-                    <Flame className="h-3.5 w-3.5 text-emerald-400" />
+                    <Flame className="h-3.5 w-3.5 text-emerald-200" />
                     <span>الحرارية</span>
                   </button>
                 </div>
@@ -953,7 +953,7 @@ export const SpatialHeatmapSection: React.FC<SpatialHeatmapSectionProps> = ({
                     onClick={() => setShowCorridor((v) => !v)}
                     className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-bold transition-all cursor-pointer ${
                       showCorridor
-                        ? 'bg-[#07261D] text-emerald-300 shadow-sm'
+                        ? 'bg-[#0A8746] text-white shadow-sm'
                         : 'text-slate-700 hover:bg-emerald-50'
                     }`}
                   >
@@ -971,16 +971,16 @@ export const SpatialHeatmapSection: React.FC<SpatialHeatmapSectionProps> = ({
                   </button>
                 </div>
 
-                {/* Deep Forest Elevation & Climate Telemetry Pill */}
-                <div className="pointer-events-auto hidden xl:flex items-center gap-3 rounded-full border border-emerald-400/20 bg-[#07261D]/92 px-4 py-2 text-xs font-bold text-emerald-50 shadow-lg backdrop-blur-xl tabular-nums">
-                  <span className="inline-flex items-center gap-1.5">
-                    <Mountain className="h-3.5 w-3.5 text-emerald-300" />
+                {/* Crisp Light-Glass Elevation & Climate Telemetry Pill */}
+                <div className="pointer-events-auto hidden xl:flex items-center gap-3 rounded-full border border-[#C6E8D5] bg-white/95 px-4 py-2 text-xs font-extrabold text-[#0F172A] shadow-md backdrop-blur-xl tabular-nums">
+                  <span className="inline-flex items-center gap-1.5 text-[#0A8746]">
+                    <Mountain className="h-3.5 w-3.5 text-[#0A8746]" />
                     الارتفاع: 1,680 — 2,650 م
                   </span>
-                  <span className="h-3.5 w-px bg-emerald-800" />
-                  <span className="inline-flex items-center gap-1.5">
-                    <Thermometer className="h-3.5 w-3.5 text-green-300" />
-                    الصيف: 20° — 27° م
+                  <span className="h-3.5 w-px bg-[#D7E9DF]" />
+                  <span className="inline-flex items-center gap-1.5 text-slate-700">
+                    <Thermometer className="h-3.5 w-3.5 text-[#0A8746]" />
+                    الصيف: 14° — 28° م
                   </span>
                 </div>
               </div>
@@ -1067,17 +1067,17 @@ export const SpatialHeatmapSection: React.FC<SpatialHeatmapSectionProps> = ({
                   {weatherByCity[focusedProperty.cityId] && (
                     <div
                       title="رادار الطقس الحي والضباب ونقاء الهواء لموقع العقار (Open-Meteo)"
-                      className="absolute top-2.5 right-3 inline-flex items-center gap-1.5 rounded-full border border-emerald-300/45 bg-[#062E23]/85 px-3 py-1 text-[11px] font-extrabold text-emerald-50 shadow-lg backdrop-blur-md tabular-nums"
+                      className="absolute top-2.5 right-3 inline-flex items-center gap-1.5 rounded-full border border-[#C6E8D5] bg-white/95 px-3 py-1 text-[11px] font-extrabold text-[#0A8746] shadow-md backdrop-blur-md tabular-nums"
                     >
-                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#0A8746] animate-pulse" />
                       <span>
                         {weatherByCity[focusedProperty.cityId].weatherEmoji}{' '}
                         {weatherByCity[focusedProperty.cityId].temperatureC}°م
                       </span>
-                      <span className="text-emerald-300/50">·</span>
-                      <span>🌫️ ضباب {weatherByCity[focusedProperty.cityId].fogIndexPct}%</span>
-                      <span className="text-emerald-300/50">·</span>
-                      <span>🍃 AQI {weatherByCity[focusedProperty.cityId].europeanAqi}</span>
+                      <span className="text-[#A7DFC0]">·</span>
+                      <span className="text-slate-700">🌫️ ضباب {weatherByCity[focusedProperty.cityId].fogIndexPct}%</span>
+                      <span className="text-[#A7DFC0]">·</span>
+                      <span className="text-slate-700">🍃 AQI {weatherByCity[focusedProperty.cityId].europeanAqi}</span>
                     </div>
                   )}
                   <div className="absolute bottom-3 right-3.5 left-3.5 flex items-end justify-between gap-2">
@@ -1137,7 +1137,7 @@ export const SpatialHeatmapSection: React.FC<SpatialHeatmapSectionProps> = ({
                   <button
                     type="button"
                     onClick={() => onOpenDetail(focusedProperty)}
-                    className="inline-flex items-center gap-1.5 rounded-full bg-[#07261D] px-4 py-1.5 text-xs font-bold text-white transition-all hover:bg-[#0B3A2C] cursor-pointer dark:bg-emerald-400 dark:text-white dark:hover:bg-emerald-300"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-[#0A8746] px-4 py-1.5 text-xs font-bold text-white transition-all hover:bg-[#08703A] cursor-pointer shadow-sm"
                   >
                     <span>تفاصيل العقار</span>
                     <ArrowLeft className="h-3.5 w-3.5" />

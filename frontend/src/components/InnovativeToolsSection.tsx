@@ -477,9 +477,9 @@ export const InnovativeToolsSection: React.FC<InnovativeToolsSectionProps> = ({
               <button
                 type="button"
                 onClick={() => setShowMemo(true)}
-                className="flex w-full items-center justify-center gap-2 rounded-full bg-[#07261D] py-3.5 text-sm font-bold text-white shadow-sm transition-all hover:bg-[#0C3C2E] cursor-pointer dark:bg-gradient-to-l dark:from-emerald-400 dark:to-green-400 dark:text-white dark:font-extrabold"
+                className="flex w-full items-center justify-center gap-2 rounded-full bg-[#0A8746] py-3.5 text-sm font-bold text-white shadow-sm transition-all hover:bg-[#08703A] cursor-pointer"
               >
-                <Sparkles className="h-4 w-4 text-emerald-300 dark:text-white" />
+                <Sparkles className="h-4 w-4 text-white" />
                 <span>إصدار مذكرة تثمين ونصيحة تفاوض بالذكاء الاصطناعي</span>
               </button>
 
@@ -617,9 +617,9 @@ export const InnovativeToolsSection: React.FC<InnovativeToolsSectionProps> = ({
             {/* Summary + Matched Properties */}
             <div className="lg:col-span-7 space-y-4">
               <div className="grid grid-cols-3 gap-3">
-                <div className="rounded-2xl bg-[#07261D] p-4 text-white shadow-sm">
-                  <span className="text-[11px] text-emerald-200/80 block">أقصى ميزانية شراء</span>
-                  <span className="font-display text-lg font-black text-emerald-300 tabular-nums">
+                <div className="rounded-2xl bg-[#0A8746] p-4 text-white shadow-sm">
+                  <span className="text-[11px] text-emerald-100 block">أقصى ميزانية شراء</span>
+                  <span className="font-display text-lg font-black text-white tabular-nums">
                     {formatShortPrice(affordability.maxPropertyBudget)}
                   </span>
                 </div>

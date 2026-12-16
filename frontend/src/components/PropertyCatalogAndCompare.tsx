@@ -220,7 +220,7 @@ export const PropertyCatalogSection: React.FC<PropertyCatalogSectionProps> = ({
               onClick={() => onSelectCity('all')}
               className={`rounded-full px-4 py-1.5 text-xs font-extrabold transition-all cursor-pointer ${
                 selectedCity === 'all'
-                  ? 'bg-[#07261D] text-white shadow-sm dark:bg-emerald-400 dark:text-white'
+                  ? 'bg-[#0A8746] text-white shadow-sm'
                   : darkMode
                     ? 'bg-[#0B221B] text-emerald-100/80 border border-emerald-900 hover:bg-emerald-950'
                     : 'bg-white text-slate-600 border border-emerald-950/[0.08] hover:border-emerald-300 hover:bg-emerald-50/60'
@@ -345,7 +345,7 @@ export const PropertyCatalogSection: React.FC<PropertyCatalogSectionProps> = ({
                       <div className="absolute top-3.5 right-3.5 left-3.5 flex items-center justify-between">
                         <div className="flex items-center gap-1.5">
                           {prop.badge && (
-                            <span className="rounded-full border border-white/25 bg-[#07261D]/80 px-3.5 py-1 text-[11px] font-extrabold text-emerald-200 backdrop-blur-md">
+                            <span className="rounded-full border border-white/40 bg-[#0A8746]/95 px-3.5 py-1 text-[11px] font-extrabold text-white shadow-sm backdrop-blur-md">
                               {prop.badge}
                             </span>
                           )}
@@ -377,17 +377,17 @@ export const PropertyCatalogSection: React.FC<PropertyCatalogSectionProps> = ({
                       {weatherByCity[prop.cityId] && (
                         <div
                           title={`الطقس الحي والضباب ونقاء الهواء الآن في ${prop.cityName}`}
-                          className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full border border-emerald-300/45 bg-[#062E23]/85 px-3 py-1 text-[11px] font-extrabold text-emerald-50 shadow-lg backdrop-blur-md tabular-nums"
+                          className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full border border-[#C6E8D5] bg-white/95 px-3 py-1 text-[11px] font-extrabold text-[#0A8746] shadow-md backdrop-blur-md tabular-nums"
                         >
-                          <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                          <span className="h-1.5 w-1.5 rounded-full bg-[#0A8746] animate-pulse" />
                           <span>
                             {weatherByCity[prop.cityId].weatherEmoji}{' '}
                             {weatherByCity[prop.cityId].temperatureC}°م
                           </span>
-                          <span className="text-emerald-300/50">·</span>
-                          <span>🌫️ ضباب {weatherByCity[prop.cityId].fogIndexPct}%</span>
-                          <span className="text-emerald-300/50">·</span>
-                          <span>🍃 AQI {weatherByCity[prop.cityId].europeanAqi}</span>
+                          <span className="text-[#A7DFC0]">·</span>
+                          <span className="text-slate-700">🌫️ ضباب {weatherByCity[prop.cityId].fogIndexPct}%</span>
+                          <span className="text-[#A7DFC0]">·</span>
+                          <span className="text-slate-700">🍃 AQI {weatherByCity[prop.cityId].europeanAqi}</span>
                         </div>
                       )}
                     </div>
@@ -483,7 +483,7 @@ export const PropertyCatalogSection: React.FC<PropertyCatalogSectionProps> = ({
                       <button
                         type="button"
                         onClick={() => onOpenDetail(prop)}
-                        className="flex-1 rounded-full bg-[#07261D] py-3 text-sm font-bold text-white shadow-sm transition-all hover:bg-[#0C3C2E] active:scale-[0.99] cursor-pointer dark:bg-gradient-to-l dark:from-emerald-400 dark:to-green-400 dark:text-white dark:font-extrabold"
+                        className="flex-1 rounded-full bg-[#0A8746] py-3 text-sm font-bold text-white shadow-sm transition-all hover:bg-[#08703A] active:scale-[0.99] cursor-pointer"
                       >
                         تفاصيل وحاسبة التمويل
                       </button>
@@ -492,7 +492,7 @@ export const PropertyCatalogSection: React.FC<PropertyCatalogSectionProps> = ({
                         onClick={() => onToggleCompare(prop.id)}
                         className={`inline-flex items-center gap-1.5 rounded-full border px-5 py-3 text-sm font-extrabold transition-all cursor-pointer ${
                           isCompared
-                            ? 'border-emerald-400 bg-gradient-to-l from-emerald-200/80 to-green-200/80 text-white dark:bg-emerald-900 dark:text-emerald-100'
+                            ? 'border-[#0A8746] bg-[#EBF7F0] text-[#0A8746] dark:bg-emerald-900 dark:text-emerald-100'
                             : darkMode
                               ? 'border-emerald-900 bg-emerald-950/60 text-emerald-100 hover:bg-emerald-900/60'
                               : 'border-emerald-950/[0.1] bg-white text-slate-700 hover:border-emerald-300 hover:bg-emerald-50/60'
@@ -912,9 +912,9 @@ export const PropertyCompareSection: React.FC<PropertyCompareSectionProps> = ({
                     type="button"
                     disabled={comparedItems.length < 2}
                     onClick={() => setShowAiVerdict(true)}
-                    className="inline-flex items-center gap-1.5 rounded-full bg-[#07261D] px-5 py-2 text-xs font-bold text-white transition-all hover:bg-[#0C3C2E] disabled:opacity-40 cursor-pointer dark:bg-emerald-400 dark:text-white"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-[#0A8746] px-5 py-2 text-xs font-bold text-white transition-all hover:bg-[#08703A] disabled:opacity-40 cursor-pointer"
                   >
-                    <Sparkles className="h-3.5 w-3.5 text-emerald-300 dark:text-white" />
+                    <Sparkles className="h-3.5 w-3.5 text-white" />
                     <span>تحليل المقارنة بالذكاء الاصطناعي</span>
                   </button>
                 </div>

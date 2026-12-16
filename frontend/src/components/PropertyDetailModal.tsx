@@ -432,9 +432,9 @@ export const PropertyDetailModal: React.FC<PropertyDetailModalProps> = ({
             </label>
 
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 pt-1">
-              <div className="rounded-2xl bg-[#07261D] p-3.5 text-white">
-                <span className="text-[10px] text-emerald-200/80 block">القسط الشهري التقديري</span>
-                <span className="font-display text-base font-black text-emerald-300 tabular-nums">
+              <div className="rounded-2xl bg-[#0A8746] p-3.5 text-white shadow-sm">
+                <span className="text-[10px] text-emerald-100 block">القسط الشهري التقديري</span>
+                <span className="font-display text-base font-black text-white tabular-nums">
                   {formatSAR(mortgage.monthlyPayment)}
                 </span>
               </div>

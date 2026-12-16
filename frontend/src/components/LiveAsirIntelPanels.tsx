@@ -321,10 +321,10 @@ export const LiveAsirClimateAndWikiSection: React.FC<LiveAsirClimateAndWikiSecti
                   href={wikiGuide.articleUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[#07261D] px-4 py-2 text-xs font-bold text-white hover:bg-[#0C3C2E] transition-colors"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#0A8746] px-4 py-2 text-xs font-bold text-white hover:bg-[#08703A] transition-colors shadow-xs"
                 >
                   <span>اقرأ المقال الكامل</span>
-                  <ExternalLink className="h-3.5 w-3.5 text-emerald-300" />
+                  <ExternalLink className="h-3.5 w-3.5 text-white" />
                 </a>
               </div>
             )}

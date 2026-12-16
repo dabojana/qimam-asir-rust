@@ -76,9 +76,9 @@ export const AnalyticsPageHeader: React.FC<AnalyticsPageHeaderProps> = ({
             <button
               type="button"
               onClick={onGoHome}
-              className="inline-flex items-center gap-2 rounded-full bg-[#07261D] px-5 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-[#0C3C2E] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-full bg-[#EBF7F0] border border-[#C6E8D5] px-5 py-2.5 text-sm font-extrabold text-[#0A8746] shadow-xs hover:bg-[#DDF2E6] transition-colors cursor-pointer"
             >
-              <Map className="h-4 w-4 text-emerald-300" />
+              <Map className="h-4 w-4 text-[#0A8746]" />
               <span>تصفح الخرائط والعقارات</span>
             </button>
             <button

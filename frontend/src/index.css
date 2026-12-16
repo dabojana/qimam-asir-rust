@@ -146,19 +146,21 @@
   width: 30px !important;
   height: 30px !important;
   border-radius: 9999px !important;
-  background: rgba(11, 31, 22, 0.78) !important;
-  color: #ffffff !important;
+  background: rgba(255, 255, 255, 0.94) !important;
+  color: #0a8746 !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
   font-size: 16px !important;
   line-height: 1 !important;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
   backdrop-filter: blur(8px);
   z-index: 20;
 }
 
 .leaflet-popup-close-button:hover {
   background: #0a8746 !important;
+  color: #ffffff !important;
 }
 
 .asir-price-pill {
@@ -220,10 +222,10 @@
   font-family: var(--font-display);
   font-size: 11px;
   font-weight: 800;
-  color: #ffffff;
-  background: #0b1f16;
-  border: 1.5px solid rgba(10, 135, 70, 0.7);
-  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.25);
+  color: #0a8746;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1.5px solid #a7dfc0;
+  box-shadow: 0 6px 16px rgba(10, 135, 70, 0.18);
   backdrop-filter: blur(8px);
 }
 

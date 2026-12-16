@@ -54,7 +54,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           onClick={() => onNavigate('home')}
           className="flex items-center gap-3 group shrink-0 text-right cursor-pointer"
         >
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0B1F16] text-[#10B981] shadow-sm ring-1 ring-[#0A8746]/30 transition-transform duration-300 group-hover:scale-105">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#0A8746] to-[#16A34A] text-white shadow-[0_6px_16px_-4px_rgba(10,135,70,0.45)] ring-1 ring-inset ring-white/30 transition-transform duration-300 group-hover:scale-105">
             <Mountain className="h-5 w-5 stroke-[2.4]" />
           </div>
           <div className="leading-tight">
