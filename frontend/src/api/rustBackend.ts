@@ -1,0 +1,238 @@
+import {
+  ASIR_CITIES,
+  CityInfo,
+  DISTRICT_ZONES,
+  DistrictZone,
+  INITIAL_MOJ_DEALS,
+  MOJ_MONTHLY_TRENDS,
+  MOUNTAIN_LANDMARKS,
+  MojDealRecord,
+  MountainLandmark,
+  NEARBY_POIS,
+  NearbyPoi,
+  POI_CATEGORIES,
+  PROPERTIES,
+  PROPERTY_TYPES,
+  PoiCategory,
+  PropertyItem,
+  PropertyType,
+} from '../data/asirData';
+import type { ComputedMountainRoute, SpatialScanResult } from '../utils/spatialUtils';
+import type { ComparisonGoal } from '../utils/aiEngine';
+
+export interface RustBootstrapPayload {
+  engine: string;
+  cities: CityInfo[];
+  zones: DistrictZone[];
+  properties: PropertyItem[];
+  landmarks: MountainLandmark[];
+  poiCategories: { id: PoiCategory; label: string; emoji: string }[];
+  nearbyPois: NearbyPoi[];
+  mojMonthlyTrends: typeof MOJ_MONTHLY_TRENDS;
+  mojDeals: MojDealRecord[];
+  propertyTypes: PropertyType[];
+}
+
+export let RUST_ENGINE_INFO = 'Rust + Axum + Tokio';
+
+function replaceArray<T>(target: T[], incoming: T[]) {
+  if (!Array.isArray(incoming) || incoming.length === 0) return;
+  target.splice(0, target.length, ...incoming);
+}
+
+/**
+ * Hydrates all Asir platform datasets directly from the Rust Axum backend (`GET /api/bootstrap`).
+ */
+export async function hydrateFromRustBackend(): Promise<boolean> {
+  try {
+    const res = await fetch('/api/bootstrap');
+    if (!res.ok) return false;
+    const data: RustBootstrapPayload = await res.json();
+    if (data.engine) RUST_ENGINE_INFO = data.engine;
+    replaceArray(ASIR_CITIES, data.cities);
+    replaceArray(DISTRICT_ZONES, data.zones);
+    replaceArray(PROPERTIES, data.properties);
+    replaceArray(MOUNTAIN_LANDMARKS, data.landmarks);
+    replaceArray(POI_CATEGORIES, data.poiCategories);
+    replaceArray(NEARBY_POIS, data.nearbyPois);
+    replaceArray(MOJ_MONTHLY_TRENDS, data.mojMonthlyTrends);
+    replaceArray(INITIAL_MOJ_DEALS, data.mojDeals);
+    replaceArray(PROPERTY_TYPES, data.propertyTypes);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export async function rustSpatialScan(
+  lat: number,
+  lng: number,
+  radiusKm: number
+): Promise<SpatialScanResult | null> {
+  try {
+    const res = await fetch('/api/spatial-scan', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ lat, lng, radiusKm }),
+    });
+    if (!res.ok) return null;
+    return await res.json();
+  } catch {
+    return null;
+  }
+}
+
+export async function rustMountainRoute(
+  from: { lat: number; lng: number; elevationM: number; name: string },
+  to: { lat: number; lng: number; elevationM: number; name: string }
+): Promise<ComputedMountainRoute | null> {
+  try {
+    const res = await fetch('/api/route', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ from, to }),
+    });
+    if (!res.ok) return null;
+    return await res.json();
+  } catch {
+    return null;
+  }
+}
+
+export async function rustSimulateMojDeal(): Promise<MojDealRecord | null> {
+  try {
+    const res = await fetch('/api/moj-deals/simulate', { method: 'POST' });
+    if (!res.ok) return null;
+    return await res.json();
+  } catch {
+    return null;
+  }
+}
+
+export async function rustCompareVerdict(ids: string[], goal: ComparisonGoal) {
+  try {
+    const res = await fetch('/api/compare', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ids, goal }),
+    });
+    if (!res.ok) return null;
+    return await res.json();
+  } catch {
+    return null;
+  }
+}
+
+export async function rustValuationMemo(params: {
+  districtId: string;
+  areaSqm: number;
+  askingPrice: number;
+  isFirstHome: boolean;
+}) {
+  try {
+    const res = await fetch('/api/valuation', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(params),
+    });
+    if (!res.ok) return null;
+    return await res.json();
+  } catch {
+    return null;
+  }
+}
+
+export async function rustTourismYield(params: {
+  cityId: string;
+  propertyValue: number;
+  peakRate: number;
+  peakNights: number;
+  offPeakNights: number;
+}) {
+  try {
+    const res = await fetch('/api/tourism-yield', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(params),
+    });
+    if (!res.ok) return null;
+    return await res.json();
+  } catch {
+    return null;
+  }
+}
+
+export async function rustAffordability(params: {
+  monthlySalary: number;
+  monthlyObligations: number;
+  availableDownPayment: number;
+  loanYears: number;
+}) {
+  try {
+    const res = await fetch('/api/affordability', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(params),
+    });
+    if (!res.ok) return null;
+    return await res.json();
+  } catch {
+    return null;
+  }
+}
+
+export async function rustMortgage(params: {
+  price: number;
+  downPaymentPct: number;
+  years: number;
+  annualProfitRatePct: number;
+  isFirstHome: boolean;
+}) {
+  try {
+    const res = await fetch('/api/mortgage', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(params),
+    });
+    if (!res.ok) return null;
+    return await res.json();
+  } catch {
+    return null;
+  }
+}
+
+export async function rustAskAdvisor(
+  query: string
+): Promise<{ content: string; recommendedIds: string[] } | null> {
+  try {
+    const res = await fetch('/api/advisor', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ query }),
+    });
+    if (!res.ok) return null;
+    return await res.json();
+  } catch {
+    return null;
+  }
+}
+
+export async function rustCreateBooking(params: {
+  propertyId: string;
+  propertyTitle: string;
+  visitorName: string;
+  visitorPhone: string;
+  visitDate: string;
+}): Promise<{ id: string; status: string } | null> {
+  try {
+    const res = await fetch('/api/bookings', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(params),
+    });
+    if (!res.ok) return null;
+    return await res.json();
+  } catch {
+    return null;
+  }
+}
