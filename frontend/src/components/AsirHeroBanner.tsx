@@ -61,45 +61,47 @@ export const AsirHeroBanner: React.FC<AsirHeroBannerProps> = ({
   };
 
   return (
-    <section className="relative overflow-visible">
-      {/* Panoramic Asir Highlands & Heritage Stone Village Backdrop */}
-      <div className="relative min-h-[250px] sm:min-h-[290px] lg:min-h-[320px] w-full overflow-hidden">
+    <section className="relative -mt-[76px] overflow-visible">
+      {/* Seamless Full-Bleed Panoramic Asir Highlands & Heritage Stone Village Backdrop extending right behind Navbar */}
+      <div className="relative min-h-[290px] sm:min-h-[320px] lg:min-h-[345px] w-full overflow-hidden">
         <img
           src="/images/hero_asir_panorama.jpg"
           alt="مرتفعات منطقة عسير والقرى الحجرية التراثية"
-          className="absolute inset-0 h-full w-full object-cover object-[center_42%]"
+          className="absolute inset-0 h-full w-full object-cover object-[center_45%]"
         />
 
-        {/* Luminous Atmospheric Mist Overlays for Effortless Readability */}
+        {/* Soft Seamless Misty Overlays — White Sky Fade Under Navbar + Crisp Open Mist on Left */}
         {darkMode ? (
           <>
-            <div className="absolute inset-0 bg-gradient-to-b from-[#071813]/85 via-[#071813]/45 to-[#061510]/95" />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#071813]/80 via-[#071813]/40 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-b from-[#071813]/90 via-[#071813]/40 to-[#061510]/90" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#071813]/82 via-[#071813]/35 to-transparent" />
           </>
         ) : (
           <>
-            {/* Top airy fade seamlessly blending into white Navbar */}
-            <div className="absolute inset-0 bg-gradient-to-b from-white/92 via-white/30 to-[#F7FAF8]/95" />
-            {/* Left-side soft morning mist behind the headline */}
-            <div className="absolute inset-0 bg-gradient-to-r from-white/88 via-[#F4FAF7]/65 to-transparent" />
+            {/* Seamless bright top fog directly beneath the transparent Navbar */}
+            <div className="absolute inset-0 bg-gradient-to-b from-white/95 via-white/35 via-38% to-transparent" />
+            {/* Gentle bottom blend */}
+            <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#F7FAF8]/90 to-transparent" />
+            {/* Left-side bright morning mist so headline pops effortlessly */}
+            <div className="absolute inset-0 bg-gradient-to-r from-white/85 via-[#F4FAF7]/50 to-transparent" />
           </>
         )}
 
         {/* Hero Foreground Content */}
-        <div className="relative z-10 mx-auto flex min-h-[250px] sm:min-h-[290px] lg:min-h-[320px] max-w-[1440px] flex-col justify-between px-4 pt-8 pb-7 sm:px-6 lg:px-8">
-          {/* Headline positioned cleanly on the open misty left/center area matching reference */}
-          <div className="flex w-full justify-end">
-            <div className="max-w-xl text-right lg:pl-6">
+        <div className="relative z-10 mx-auto flex min-h-[290px] sm:min-h-[320px] lg:min-h-[345px] max-w-[1440px] flex-col justify-between px-4 pt-[92px] pb-6 sm:px-6 lg:px-8">
+          {/* Headline positioned cleanly on the LEFT misty expanse — exact match to reference */}
+          <div className="flex w-full justify-end pt-2 sm:pt-4">
+            <div className="max-w-xl text-center sm:text-center lg:pl-8">
               <h1
-                className={`font-display text-3xl sm:text-4xl lg:text-[46px] font-black tracking-tight leading-[1.18] drop-shadow-[0_1px_1px_rgba(255,255,255,0.85)] ${
+                className={`font-display text-3xl sm:text-4xl lg:text-[48px] font-black tracking-tight leading-[1.15] drop-shadow-[0_2px_10px_rgba(255,255,255,0.9)] ${
                   darkMode ? 'text-white' : 'text-[#0B5D32]'
                 }`}
               >
                 اكتشف عقارك في عسير
               </h1>
               <p
-                className={`mt-2.5 text-sm sm:text-base lg:text-lg font-extrabold ${
-                  darkMode ? 'text-emerald-200/90' : 'text-[#1E4D36]'
+                className={`mt-2 text-sm sm:text-base lg:text-[17px] font-extrabold drop-shadow-[0_1px_6px_rgba(255,255,255,0.85)] ${
+                  darkMode ? 'text-emerald-200/90' : 'text-[#1F4A35]'
                 }`}
               >
                 خريطة ذكية .. تحليلات دقيقة .. فرص استثمارية واعدة
@@ -107,45 +109,45 @@ export const AsirHeroBanner: React.FC<AsirHeroBannerProps> = ({
             </div>
           </div>
 
-          {/* Floating Centered Search Pill + Luminous Saudi Green Map Search CTA */}
-          <div className="relative mx-auto mt-6 w-full max-w-3xl">
+          {/* Bottom Centered Search Pill (White input on right + Saudi Green 'بحث في الخريطة' on left) */}
+          <div className="relative mx-auto mt-6 w-full max-w-[740px]">
             <form
               onSubmit={handleSubmit}
               className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5"
             >
-              {/* Crisp White Pill Search Box */}
+              {/* Wide Pure White Pill Input (Placeholder on right, Search Icon on left inner edge) */}
               <div
-                className={`relative flex flex-1 items-center rounded-full border px-4 py-1.5 shadow-[0_14px_34px_-12px_rgba(10,135,70,0.22)] backdrop-blur-xl transition-all ${
+                className={`relative flex flex-1 items-center rounded-full border-2 px-5 py-1.5 shadow-[0_14px_34px_-10px_rgba(15,23,42,0.18)] backdrop-blur-xl transition-all ${
                   darkMode
                     ? 'border-emerald-700/80 bg-[#0B221B]/95 text-white'
-                    : 'border-[#C6E8D5] bg-white/96 text-[#0F172A] focus-within:border-[#0A8746] focus-within:ring-2 focus-within:ring-[#0A8746]/20'
+                    : 'border-white bg-white/98 text-[#0F172A] focus-within:border-[#0A8746]'
                 }`}
               >
-                <Search className="h-5 w-5 shrink-0 text-[#0A8746] dark:text-emerald-400" />
                 <input
                   type="text"
                   value={query}
                   onFocus={() => setFocused(true)}
                   onBlur={() => setTimeout(() => setFocused(false), 180)}
                   onChange={(e) => setQuery(e.target.value)}
-                  placeholder="ابحث عن عقار، حي، مدينة (أبها، النماص، تنومة، رجال ألمع)..."
-                  className="w-full bg-transparent px-3 py-2 text-sm font-bold outline-none placeholder:text-slate-400"
+                  placeholder="ابحث عن عقار، حي، مدينة ..."
+                  className="w-full bg-transparent py-2 text-sm font-bold outline-none placeholder:text-slate-400"
                 />
                 {query && (
                   <button
                     type="button"
                     onClick={() => setQuery('')}
-                    className="rounded-full px-2 py-0.5 text-xs font-bold text-slate-400 hover:text-slate-600 cursor-pointer"
+                    className="ml-1 rounded-full px-2 py-0.5 text-xs font-bold text-slate-400 hover:text-slate-600 cursor-pointer"
                   >
                     ✕
                   </button>
                 )}
+                <Search className="h-5 w-5 shrink-0 text-[#0A8746] dark:text-emerald-400" />
               </div>
 
-              {/* Luminous Saudi Green CTA Pill (Zero Black!) */}
+              {/* Luminous Saudi Green CTA Pill with crisp white outer border matching reference */}
               <button
                 type="submit"
-                className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-gradient-to-l from-[#0A8746] to-[#159A55] px-7 py-3.5 text-sm font-extrabold text-white shadow-[0_12px_28px_-8px_rgba(10,135,70,0.55)] ring-1 ring-inset ring-white/25 transition-all hover:brightness-105 active:scale-[0.98] cursor-pointer"
+                className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full border-2 border-white/90 bg-gradient-to-l from-[#0A8746] to-[#137A45] px-7 py-3 text-sm font-extrabold text-white shadow-[0_12px_28px_-8px_rgba(10,135,70,0.55)] transition-all hover:brightness-105 active:scale-[0.98] cursor-pointer"
               >
                 <MapPin className="h-4 w-4 text-emerald-100" />
                 <span>بحث في الخريطة</span>
