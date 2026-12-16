@@ -236,3 +236,109 @@ export async function rustCreateBooking(params: {
     return null;
   }
 }
+
+export interface DailyForecastItem {
+  date: string;
+  weatherLabel: string;
+  weatherEmoji: string;
+  tempMaxC: number;
+  tempMinC: number;
+  rainProbPct: number;
+}
+
+export interface LiveSunInfo {
+  sunrise: string;
+  solarNoon: string;
+  sunset: string;
+  goldenHour: string;
+  dayLengthLabel: string;
+  dayLengthSeconds: number;
+  orientationNote: string;
+  source: string;
+}
+
+export interface LiveClimateIntel {
+  lat: number;
+  lng: number;
+  temperatureC: number;
+  feelsLikeC: number;
+  humidityPct: number;
+  windKmh: number;
+  cloudCoverPct: number;
+  lowCloudPct: number;
+  fogIndexPct: number;
+  fogLabel: string;
+  weatherLabel: string;
+  weatherEmoji: string;
+  trueElevationM: number;
+  europeanAqi: number;
+  pm25: number;
+  aqiLabel: string;
+  sun: LiveSunInfo;
+  forecast5d: DailyForecastItem[];
+  cached: boolean;
+  weatherSource: string;
+}
+
+export interface CityLiveWeatherBadge {
+  cityId: string;
+  cityName: string;
+  temperatureC: number;
+  humidityPct: number;
+  fogIndexPct: number;
+  weatherEmoji: string;
+  weatherLabel: string;
+  europeanAqi: number;
+  trueElevationM: number;
+}
+
+export interface WikiCityGuide {
+  cityId: string;
+  title: string;
+  description: string;
+  extract: string;
+  thumbnailUrl?: string | null;
+  articleUrl: string;
+  source: string;
+  cached: boolean;
+}
+
+export async function rustLiveClimate(
+  lat: number,
+  lng: number,
+  orientation?: string
+): Promise<LiveClimateIntel | null> {
+  try {
+    const qs = new URLSearchParams({
+      lat: String(lat),
+      lng: String(lng),
+      ...(orientation ? { orientation } : {}),
+    });
+    const res = await fetch(`/api/live/climate?${qs.toString()}`);
+    if (!res.ok) return null;
+    return await res.json();
+  } catch {
+    return null;
+  }
+}
+
+export async function rustLiveWiki(cityId: string): Promise<WikiCityGuide | null> {
+  try {
+    const qs = new URLSearchParams({ cityId });
+    const res = await fetch(`/api/live/wiki?${qs.toString()}`);
+    if (!res.ok) return null;
+    return await res.json();
+  } catch {
+    return null;
+  }
+}
+
+export async function rustLiveCitiesWeather(): Promise<CityLiveWeatherBadge[] | null> {
+  try {
+    const res = await fetch('/api/live/cities-weather');
+    if (!res.ok) return null;
+    return await res.json();
+  } catch {
+    return null;
+  }
+}

@@ -1,5 +1,6 @@
 mod ai_engine;
 mod data;
+mod live_intel;
 mod models;
 mod spatial;
 
@@ -20,6 +21,9 @@ use tower_http::{
     services::{ServeDir, ServeFile},
 };
 
+use crate::live_intel::{
+    CityLiveWeatherBadge, LiveClimateIntel, LiveIntelService, WikiCityGuide,
+};
 use crate::models::{
     AdvisorReply, AffordabilityResult, CityInfo, ComparisonVerdict, ComputedMountainRoute,
     DistrictZone, MojDealRecord, MojMonthlyTrend, MortgageResult, MountainLandmark, NearbyPoi,
@@ -39,6 +43,7 @@ struct AppState {
     moj_deals: RwLock<Vec<MojDealRecord>>,
     bookings: RwLock<Vec<ViewingBooking>>,
     deal_seq: AtomicU64,
+    live_intel: LiveIntelService,
 }
 
 #[derive(Serialize)]
@@ -361,6 +366,46 @@ async fn get_bookings(State(state): State<Arc<AppState>>) -> Json<Vec<ViewingBoo
     Json(state.bookings.read().await.clone())
 }
 
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct LiveClimateQuery {
+    lat: f64,
+    lng: f64,
+    orientation: Option<String>,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct LiveWikiQuery {
+    city_id: Option<String>,
+}
+
+async fn get_live_climate(
+    State(state): State<Arc<AppState>>,
+    Query(params): Query<LiveClimateQuery>,
+) -> Json<LiveClimateIntel> {
+    Json(
+        state
+            .live_intel
+            .fetch_live_climate(params.lat, params.lng, params.orientation.as_deref())
+            .await,
+    )
+}
+
+async fn get_live_wiki(
+    State(state): State<Arc<AppState>>,
+    Query(params): Query<LiveWikiQuery>,
+) -> Json<WikiCityGuide> {
+    let cid = params.city_id.as_deref().unwrap_or("all");
+    Json(state.live_intel.fetch_wiki_city_guide(cid).await)
+}
+
+async fn get_live_cities_weather(
+    State(state): State<Arc<AppState>>,
+) -> Json<Vec<CityLiveWeatherBadge>> {
+    Json(state.live_intel.fetch_all_cities_weather(&state.cities).await)
+}
+
 #[tokio::main]
 async fn main() {
     let state = Arc::new(AppState {
@@ -375,6 +420,7 @@ async fn main() {
         moj_deals: RwLock::new(data::moj_deals()),
         bookings: RwLock::new(Vec::new()),
         deal_seq: AtomicU64::new(1),
+        live_intel: LiveIntelService::new(),
     });
 
     let spa_service = ServeDir::new("dist").fallback(ServeFile::new("dist/index.html"));
@@ -394,6 +440,9 @@ async fn main() {
         .route("/api/affordability", post(post_affordability))
         .route("/api/advisor", post(post_advisor))
         .route("/api/bookings", get(get_bookings).post(post_booking))
+        .route("/api/live/climate", get(get_live_climate))
+        .route("/api/live/wiki", get(get_live_wiki))
+        .route("/api/live/cities-weather", get(get_live_cities_weather))
         .fallback_service(spa_service)
         .layer(CorsLayer::permissive())
         .with_state(state);

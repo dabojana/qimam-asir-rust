@@ -20,6 +20,7 @@ import {
   getMojDeltaPct,
 } from '../utils/spatialUtils';
 import { rustCreateBooking, rustMortgage } from '../api/rustBackend';
+import { PropertyLiveIntelPanel } from './LiveAsirIntelPanels';
 
 interface PropertyDetailModalProps {
   property: PropertyItem | null;
@@ -299,6 +300,9 @@ export const PropertyDetailModal: React.FC<PropertyDetailModalProps> = ({
               ))}
             </div>
           </div>
+
+          {/* Live Open-Meteo Weather, Fog Index, Sunrise-Sunset Compass & Arabic Wikipedia */}
+          <PropertyLiveIntelPanel property={property} darkMode={darkMode} />
 
           {/* Interactive Saudi Mortgage & 5% RETT Calculator */}
           <div

@@ -28,6 +28,7 @@ import { InnovativeToolsSection } from './components/InnovativeToolsSection';
 import { PropertyDetailModal } from './components/PropertyDetailModal';
 import { AiAdvisorDrawer } from './components/AiAdvisorDrawer';
 import { AnalyticsPageHeader } from './components/AnalyticsPageHeader';
+import { LiveAsirClimateAndWikiSection } from './components/LiveAsirIntelPanels';
 
 function readPageFromHash(): AppPage {
   if (window.location.hash.startsWith('#/analytics')) return 'analytics';
@@ -163,6 +164,19 @@ export default function App() {
             onToggleCompare={handleToggleCompare}
             onOpenAdvisor={handleOpenAdvisor}
             onOpenPropertiesPage={() => navigateTo('properties')}
+            darkMode={darkMode}
+          />
+
+          <LiveAsirClimateAndWikiSection
+            selectedCity={selectedCity}
+            onSelectCity={(city) => {
+              setSelectedCity(city);
+              const firstInCity = PROPERTIES.find((p) => p.cityId === city);
+              if (firstInCity) setFocusedPropertyId(firstInCity.id);
+            }}
+            focusedProperty={
+              PROPERTIES.find((p) => p.id === focusedPropertyId) ?? filteredProperties[0]
+            }
             darkMode={darkMode}
           />
 
