@@ -54,6 +54,7 @@ import {
   formatSAR,
   formatShortPrice,
   getMojDeltaPct,
+  getPropertySeasonRanges,
   getSarawatCorridorCoords,
   haversineKm,
 } from '../utils/spatialUtils';
@@ -80,6 +81,7 @@ type LayerMetric = 'prices' | 'deals' | 'climate';
 type BaseMapStyle = 'terrain' | 'satellite' | 'roadmap';
 type SidebarTab = 'scope' | 'route' | 'radar' | 'properties';
 type MapLayoutMode = 'split' | 'expanded' | 'collapsed';
+type BubbleWeatherMode = 'live' | 'summer' | 'winter';
 
 const TILE_LAYERS: Record<BaseMapStyle, { url: string; attribution: string }> = {
   terrain: {
@@ -119,6 +121,7 @@ export const SpatialHeatmapSection: React.FC<SpatialHeatmapSectionProps> = ({
   const [showCorridor, setShowCorridor] = useState(false);
   const [sidebarTab, setSidebarTab] = useState<SidebarTab>('scope');
   const [mapLayout, setMapLayout] = useState<MapLayoutMode>('split');
+  const [bubbleWeatherMode, setBubbleWeatherMode] = useState<BubbleWeatherMode>('live');
   const openPopupIdRef = useRef<string | null>(null);
 
   // Scope tab state
@@ -279,12 +282,24 @@ export const SpatialHeatmapSection: React.FC<SpatialHeatmapSectionProps> = ({
             : formatShortPrice(prop.price);
 
       const cityW = weatherByCity[prop.cityId];
-      const weatherMiniHtml = cityW
-        ? `<span class="asir-weather-bubble tabular-nums" title="طقس ${cityW.cityName} الآن: ${cityW.temperatureC}°م · ضباب ${cityW.fogIndexPct}% · نقاء الهواء AQI ${cityW.europeanAqi}">
+      const seasons = getPropertySeasonRanges(prop);
+      let weatherMiniHtml = '';
+      if (bubbleWeatherMode === 'summer') {
+        weatherMiniHtml = `<span class="asir-weather-bubble is-summer tabular-nums" dir="ltr" title="الصيف في ${prop.cityName}: ${seasons.summerRange}">
+            <span>☀️</span>
+            <span>${seasons.summerCompact}C</span>
+          </span>`;
+      } else if (bubbleWeatherMode === 'winter') {
+        weatherMiniHtml = `<span class="asir-weather-bubble is-winter tabular-nums" dir="ltr" title="الشتاء في ${prop.cityName}: ${seasons.winterRange}">
+            <span>❄️</span>
+            <span>${seasons.winterCompact}C</span>
+          </span>`;
+      } else if (cityW) {
+        weatherMiniHtml = `<span class="asir-weather-bubble tabular-nums" title="طقس ${cityW.cityName} الآن: ${cityW.temperatureC}°م · ضباب ${cityW.fogIndexPct}% · نقاء الهواء AQI ${cityW.europeanAqi}">
             <span>${cityW.weatherEmoji}</span>
             <span>${Math.round(cityW.temperatureC)}°</span>
-          </span>`
-        : '';
+          </span>`;
+      }
 
       const icon = L.divIcon({
         className: 'custom-asir-marker',
@@ -295,8 +310,8 @@ export const SpatialHeatmapSection: React.FC<SpatialHeatmapSectionProps> = ({
           </div>
           ${weatherMiniHtml}
         </div>`,
-        iconSize: [cityW ? 176 : 112, 34],
-        iconAnchor: [cityW ? 88 : 56, 17],
+        iconSize: [weatherMiniHtml ? 196 : 112, 34],
+        iconAnchor: [weatherMiniHtml ? 98 : 56, 17],
       });
 
       const marker = L.marker([prop.lat, prop.lng], {
@@ -351,6 +366,10 @@ export const SpatialHeatmapSection: React.FC<SpatialHeatmapSectionProps> = ({
               ${mojDelta <= 0 ? `أقل من المتوسط بـ ${Math.abs(mojDelta)}%` : `أعلى من المتوسط بـ ${mojDelta}%`}
             </span>
           </div>
+          <div class="grid grid-cols-2 gap-1.5 text-[10px] font-extrabold tabular-nums">
+            <span class="rounded-lg bg-[#EBF7F0] text-[#0A8746] px-2 py-1 text-center" dir="ltr">☀️ ${seasons.summerRange}</span>
+            <span class="rounded-lg bg-[#EFF6FF] text-[#1D4ED8] px-2 py-1 text-center" dir="ltr">❄️ ${seasons.winterRange}</span>
+          </div>
           <div class="grid grid-cols-5 gap-1.5 pt-1">
             <button data-action="detail" class="col-span-2 rounded-full bg-[#07261D] hover:bg-[#0B3A2C] text-white text-xs font-bold py-2 cursor-pointer transition-colors">التفاصيل</button>
             <button data-action="route" class="col-span-2 rounded-full bg-emerald-100 hover:bg-emerald-200 text-emerald-900 text-xs font-bold py-2 cursor-pointer transition-colors">المسار</button>
@@ -396,7 +415,7 @@ export const SpatialHeatmapSection: React.FC<SpatialHeatmapSectionProps> = ({
         marker.openPopup();
       }
     });
-  }, [properties, focusedProperty, layerMetric, compareIds, weatherByCity, onFocusProperty, onOpenDetail, onToggleCompare]);
+  }, [properties, focusedProperty, layerMetric, compareIds, weatherByCity, bubbleWeatherMode, onFocusProperty, onOpenDetail, onToggleCompare]);
 
   // 5. Render Heatmap Circles Layer
   useEffect(() => {
@@ -618,48 +637,19 @@ export const SpatialHeatmapSection: React.FC<SpatialHeatmapSectionProps> = ({
   return (
     <section
       id="spatial-map"
-      className={`asir-hero-mesh pt-8 pb-10 transition-colors ${
+      className={`asir-hero-mesh pt-4 pb-8 transition-colors ${
         darkMode ? 'bg-[#061510]' : 'bg-[#F7FAF8]'
       }`}
     >
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
-        {/* Hero Header + Inline Pill Search Bar */}
-        <div className="mb-7 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-2xl">
-            <div
-              className={`mb-3 inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-extrabold ${
-                darkMode
-                  ? 'border-emerald-800/80 bg-emerald-950/70 text-emerald-300'
-                  : 'border-emerald-200/90 bg-emerald-50/90 text-emerald-700'
-              }`}
-            >
-              <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#4ade80] animate-pulse" />
-              <span>
-                الاستكشاف المكاني الذكي · أبها · رجال ألمع · بلحمر · بلسمر · النماص · تنومة
-              </span>
-            </div>
-            <h1 className="font-display text-3xl font-black tracking-tight sm:text-4xl lg:text-[42px] lg:leading-[1.18]">
-              خريطة عسير العقارية التفاعلية
-              <br />
-              <span className="text-[#0A8746] dark:from-emerald-300 dark:to-green-300">
-                وأدوات التحليل المكاني
-              </span>
-            </h1>
-            <p
-              className={`mt-3 text-sm sm:text-base leading-relaxed ${
-                darkMode ? 'text-emerald-100/70' : 'text-slate-600'
-              }`}
-            >
-              انقر على الخريطة لمسح أي موقع وتقدير سعر المتر، احسب زمن القيادة الفعلي عبر الطرق الجبلية، واكتشف الخدمات والمعالم المحيطة لحظياً.
-            </p>
-          </div>
-
+        {/* Compact Top Filter & Seasonal Climate Bar (No bulky hero texts) */}
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           {/* Inline Glass Pill Filter & Action Bar */}
           <div
-            className={`flex flex-wrap items-center gap-2 rounded-[24px] border p-2 shadow-[0_12px_34px_-14px_rgba(6,78,59,0.14)] backdrop-blur-xl ${
+            className={`flex flex-wrap items-center gap-2 rounded-[20px] border p-1.5 shadow-[0_8px_24px_-12px_rgba(15,23,42,0.1)] backdrop-blur-xl ${
               darkMode
                 ? 'border-emerald-900/70 bg-[#0B221B]/95'
-                : 'border-emerald-950/[0.08] bg-white/95 ring-1 ring-inset ring-white'
+                : 'border-[#E5EFEA] bg-white/95'
             }`}
           >
             <select
@@ -713,11 +703,57 @@ export const SpatialHeatmapSection: React.FC<SpatialHeatmapSectionProps> = ({
               className={`inline-flex items-center gap-1.5 rounded-2xl border px-4 py-2.5 text-sm font-extrabold transition-all cursor-pointer ${
                 darkMode
                   ? 'border-emerald-500/40 bg-emerald-950/60 text-emerald-300 hover:bg-emerald-900/60'
-                  : 'border-emerald-300/80 bg-emerald-100/70 text-emerald-900 hover:bg-emerald-200/70'
+                  : 'border-[#D7E9DF] bg-[#EBF7F0] text-[#0A8746] hover:bg-[#DDF2E6]'
               }`}
             >
-              <Sparkles className="h-4 w-4 text-emerald-600 dark:text-emerald-300" />
+              <Sparkles className="h-4 w-4 text-[#0A8746] dark:text-emerald-300" />
               <span>استشارة ذكية</span>
+            </button>
+          </div>
+
+          {/* Seasonal Bubble Switcher: Live Now | Summer | Winter */}
+          <div
+            className={`inline-flex items-center gap-1 rounded-[18px] border p-1 ${
+              darkMode
+                ? 'border-emerald-900/70 bg-[#0B221B]'
+                : 'border-[#E5EFEA] bg-white shadow-sm'
+            }`}
+          >
+            <span className="px-2 text-[11px] font-extrabold text-slate-500 dark:text-emerald-200/70 hidden sm:inline">
+              فقاعات الطقس:
+            </span>
+            <button
+              type="button"
+              onClick={() => setBubbleWeatherMode('live')}
+              className={`rounded-xl px-3 py-1.5 text-xs font-extrabold transition-all cursor-pointer ${
+                bubbleWeatherMode === 'live'
+                  ? 'bg-[#0B1F16] text-white shadow-sm'
+                  : 'text-slate-600 hover:bg-[#F4FAF7] dark:text-emerald-200/75'
+              }`}
+            >
+              🟢 الآن
+            </button>
+            <button
+              type="button"
+              onClick={() => setBubbleWeatherMode('summer')}
+              className={`rounded-xl px-3 py-1.5 text-xs font-extrabold transition-all cursor-pointer ${
+                bubbleWeatherMode === 'summer'
+                  ? 'bg-[#0A8746] text-white shadow-sm'
+                  : 'text-slate-600 hover:bg-[#EBF7F0] dark:text-emerald-200/75'
+              }`}
+            >
+              ☀️ الصيف
+            </button>
+            <button
+              type="button"
+              onClick={() => setBubbleWeatherMode('winter')}
+              className={`rounded-xl px-3 py-1.5 text-xs font-extrabold transition-all cursor-pointer ${
+                bubbleWeatherMode === 'winter'
+                  ? 'bg-[#1D4ED8] text-white shadow-sm'
+                  : 'text-slate-600 hover:bg-[#EFF6FF] dark:text-emerald-200/75'
+              }`}
+            >
+              ❄️ الشتاء
             </button>
           </div>
         </div>
@@ -1006,7 +1042,11 @@ export const SpatialHeatmapSection: React.FC<SpatialHeatmapSectionProps> = ({
                   darkMode ? 'border-emerald-900/60' : 'border-emerald-100/80'
                 }`}
               >
-                <div className="relative h-36 w-full overflow-hidden rounded-[22px] bg-[#071A14]">
+                <div
+                  onClick={() => onOpenDetail(focusedProperty)}
+                  title="اضغط لفتح صفحة العقار الكاملة"
+                  className="relative h-36 w-full overflow-hidden rounded-[20px] bg-[#071A14] cursor-pointer group"
+                >
                   {focusedProperty.image ? (
                     <img
                       src={focusedProperty.image}
@@ -1055,7 +1095,36 @@ export const SpatialHeatmapSection: React.FC<SpatialHeatmapSectionProps> = ({
                   </div>
                 </div>
 
-                <div className="mt-3 flex items-center justify-between gap-2">
+                {/* Seasonal Climate Capsule (Summer vs Winter accurate ranges) */}
+                {(() => {
+                  const s = getPropertySeasonRanges(focusedProperty);
+                  return (
+                    <div className="mt-2.5 grid grid-cols-2 gap-2 text-[11px] font-extrabold tabular-nums">
+                      <div
+                        className={`flex items-center justify-between rounded-xl border px-2.5 py-1.5 ${
+                          darkMode
+                            ? 'border-emerald-800/80 bg-emerald-950/50 text-emerald-300'
+                            : 'border-[#D7E9DF] bg-[#EBF7F0] text-[#0A8746]'
+                        }`}
+                      >
+                        <span>☀️ الصيف</span>
+                        <span dir="ltr">{s.summerRange}</span>
+                      </div>
+                      <div
+                        className={`flex items-center justify-between rounded-xl border px-2.5 py-1.5 ${
+                          darkMode
+                            ? 'border-sky-900/70 bg-sky-950/40 text-sky-300'
+                            : 'border-blue-200/80 bg-[#EFF6FF] text-[#1D4ED8]'
+                        }`}
+                      >
+                        <span>❄️ الشتاء</span>
+                        <span dir="ltr">{s.winterRange}</span>
+                      </div>
+                    </div>
+                  );
+                })()}
+
+                <div className="mt-2.5 flex items-center justify-between gap-2">
                   <div
                     className={`flex items-center gap-2 text-xs font-semibold tabular-nums ${
                       darkMode ? 'text-emerald-200/70' : 'text-slate-500'
@@ -1554,20 +1623,18 @@ export const SpatialHeatmapSection: React.FC<SpatialHeatmapSectionProps> = ({
                     return (
                       <div
                         key={prop.id}
-                        onClick={() => {
-                          onFocusProperty(prop.id);
-                          mapRef.current?.flyTo([prop.lat, prop.lng], 13, { duration: 0.8 });
-                        }}
+                        onClick={() => onOpenDetail(prop)}
+                        title="اضغط لفتح صفحة العقار"
                         className={`flex items-center justify-between gap-2 rounded-2xl border p-3 transition-all cursor-pointer ${
                           isActive
-                            ? 'border-emerald-400 bg-emerald-50/80 dark:bg-emerald-950/60'
+                            ? 'border-[#0A8746] bg-[#EBF7F0]/80 dark:bg-emerald-950/60'
                             : darkMode
                               ? 'border-emerald-900/60 bg-emerald-950/30 hover:border-emerald-800'
-                              : 'border-emerald-950/[0.06] bg-white hover:border-emerald-200'
+                              : 'border-[#E5EFEA] bg-white hover:border-[#0A8746]/50'
                         }`}
                       >
                         <div className="min-w-0 flex-1">
-                          <div className="flex items-center gap-1.5 text-[11px] font-bold text-emerald-600 dark:text-emerald-400">
+                          <div className="flex items-center gap-1.5 text-[11px] font-bold text-[#0A8746] dark:text-emerald-400">
                             <span>{prop.cityName}</span>
                             <span>·</span>
                             <span className="text-slate-400">{prop.type}</span>
@@ -1575,36 +1642,50 @@ export const SpatialHeatmapSection: React.FC<SpatialHeatmapSectionProps> = ({
                           <div className="truncate font-display text-xs font-extrabold mt-0.5">
                             {prop.title}
                           </div>
-                          <div className="mt-1 flex items-center gap-2 text-[11px] text-slate-500 tabular-nums">
+                          <div className="mt-1 flex flex-wrap items-center gap-2 text-[11px] text-slate-500 tabular-nums">
                             <span className="font-extrabold text-[#0F172A] dark:text-white">
                               {formatShortPrice(prop.price)}
                             </span>
                             <span>·</span>
-                            <span className="text-emerald-600 dark:text-emerald-400 font-bold">
+                            <span className="text-[#0A8746] dark:text-emerald-400 font-bold">
                               عائد {prop.expectedRoiPct}%
                             </span>
                           </div>
                         </div>
 
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            onToggleCompare(prop.id);
-                          }}
-                          title="إضافة للمقارنة"
-                          className={`rounded-full border p-2 text-[10px] font-bold cursor-pointer transition-colors ${
-                            inCompare
-                              ? 'border-emerald-400 bg-emerald-400 text-white'
-                              : 'border-emerald-200 bg-white text-slate-600 hover:bg-emerald-50 dark:border-emerald-800 dark:bg-emerald-950 dark:text-emerald-200'
-                          }`}
-                        >
-                          {inCompare ? (
-                            <Check className="h-3.5 w-3.5" />
-                          ) : (
-                            <GitCompareArrows className="h-3.5 w-3.5" />
-                          )}
-                        </button>
+                        <div className="flex items-center gap-1 shrink-0">
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              onFocusProperty(prop.id);
+                              mapRef.current?.flyTo([prop.lat, prop.lng], 13, { duration: 0.8 });
+                            }}
+                            title="تحديد على الخريطة"
+                            className="rounded-full border border-[#E5EFEA] bg-white p-2 text-[#0A8746] hover:bg-[#EBF7F0] dark:border-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 cursor-pointer transition-colors"
+                          >
+                            <MapPin className="h-3.5 w-3.5" />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              onToggleCompare(prop.id);
+                            }}
+                            title="إضافة للمقارنة"
+                            className={`rounded-full border p-2 text-[10px] font-bold cursor-pointer transition-colors ${
+                              inCompare
+                                ? 'border-[#0A8746] bg-[#0A8746] text-white'
+                                : 'border-[#E5EFEA] bg-white text-slate-600 hover:bg-[#EBF7F0] dark:border-emerald-800 dark:bg-emerald-950 dark:text-emerald-200'
+                            }`}
+                          >
+                            {inCompare ? (
+                              <Check className="h-3.5 w-3.5" />
+                            ) : (
+                              <GitCompareArrows className="h-3.5 w-3.5" />
+                            )}
+                          </button>
+                        </div>
                       </div>
                     );
                   })}

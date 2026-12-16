@@ -31,18 +31,28 @@ import { AnalyticsPageHeader } from './components/AnalyticsPageHeader';
 import { LiveAsirClimateAndWikiSection } from './components/LiveAsirIntelPanels';
 import { CityLiveWeatherBadge, rustLiveCitiesWeather } from './api/rustBackend';
 
-function readPageFromHash(): AppPage {
-  if (window.location.hash.startsWith('#/analytics')) return 'analytics';
-  if (window.location.hash.startsWith('#/properties')) return 'properties';
-  return 'home';
+function readRouteFromHash(): { page: AppPage; propertyId: string | null } {
+  const hash = window.location.hash;
+  if (hash.startsWith('#/property/')) {
+    const id = decodeURIComponent(hash.replace('#/property/', '').split('?')[0]);
+    if (id) return { page: 'property', propertyId: id };
+  }
+  if (hash.startsWith('#/analytics')) return { page: 'analytics', propertyId: null };
+  if (hash.startsWith('#/properties')) return { page: 'properties', propertyId: null };
+  return { page: 'home', propertyId: null };
 }
 
 export default function App() {
-  const [activePage, setActivePage] = useState<AppPage>(() => readPageFromHash());
+  const initialRoute = readRouteFromHash();
+  const [activePage, setActivePage] = useState<AppPage>(initialRoute.page);
   const [selectedCity, setSelectedCity] = useState<CityId>('all');
   const [selectedType, setSelectedType] = useState<PropertyType | 'all'>('all');
   const [focusedPropertyId, setFocusedPropertyId] = useState<string>(PROPERTIES[0].id);
-  const [detailProperty, setDetailProperty] = useState<PropertyItem | null>(null);
+  const [detailProperty, setDetailProperty] = useState<PropertyItem | null>(() =>
+    initialRoute.propertyId
+      ? PROPERTIES.find((p) => p.id === initialRoute.propertyId) ?? null
+      : null
+  );
 
   const [compareIds, setCompareIds] = useState<string[]>([
     'prop-namas-palace',
@@ -86,19 +96,52 @@ export default function App() {
 
   useEffect(() => {
     const onHashChange = () => {
-      setActivePage(readPageFromHash());
+      const next = readRouteFromHash();
+      setActivePage(next.page);
+      if (next.page === 'property' && next.propertyId) {
+        const found = PROPERTIES.find((p) => p.id === next.propertyId) ?? null;
+        setDetailProperty(found);
+      } else {
+        setDetailProperty(null);
+      }
     };
     window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
+    window.addEventListener('popstate', onHashChange);
+    return () => {
+      window.removeEventListener('hashchange', onHashChange);
+      window.removeEventListener('popstate', onHashChange);
+    };
   }, []);
+
+  const openPropertyPage = (prop: PropertyItem) => {
+    setDetailProperty(prop);
+    setFocusedPropertyId(prop.id);
+    const targetHash = `#/property/${encodeURIComponent(prop.id)}`;
+    if (window.location.hash !== targetHash) {
+      window.history.pushState(null, '', targetHash);
+    }
+    setActivePage('property');
+    setTimeout(() => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }, 40);
+  };
 
   const navigateTo = (page: AppPage, sectionId?: string) => {
     const targetHash =
-      page === 'analytics' ? '#/analytics' : page === 'properties' ? '#/properties' : '#/';
+      page === 'analytics'
+        ? '#/analytics'
+        : page === 'properties'
+          ? '#/properties'
+          : page === 'property' && detailProperty
+            ? `#/property/${encodeURIComponent(detailProperty.id)}`
+            : '#/';
     if (window.location.hash !== targetHash) {
       window.history.pushState(null, '', targetHash);
     }
     setActivePage(page);
+    if (page !== 'property') {
+      setDetailProperty(null);
+    }
 
     setTimeout(() => {
       if (sectionId) {
@@ -177,7 +220,7 @@ export default function App() {
             onSelectType={setSelectedType}
             focusedPropertyId={focusedPropertyId}
             onFocusProperty={setFocusedPropertyId}
-            onOpenDetail={setDetailProperty}
+            onOpenDetail={openPropertyPage}
             compareIds={compareIds}
             onToggleCompare={handleToggleCompare}
             onOpenAdvisor={handleOpenAdvisor}
@@ -298,7 +341,7 @@ export default function App() {
             onToggleFavorite={handleToggleFavorite}
             showFavoritesOnly={showFavoritesOnly}
             onToggleFavoritesFilter={() => setShowFavoritesOnly((v) => !v)}
-            onOpenDetail={setDetailProperty}
+            onOpenDetail={openPropertyPage}
             onLocateOnMap={handleLocateOnMap}
             weatherByCity={weatherByCity}
             darkMode={darkMode}
@@ -361,7 +404,27 @@ export default function App() {
           />
 
           <InnovativeToolsSection
-            onOpenDetail={setDetailProperty}
+            onOpenDetail={openPropertyPage}
+            darkMode={darkMode}
+          />
+        </main>
+      )}
+
+      {/* =========================================================
+          PAGE 4: صفحة العقار المستقلة الكاملة (#/property/:id)
+         ========================================================= */}
+      {activePage === 'property' && (
+        <main>
+          <PropertyDetailModal
+            property={detailProperty ?? PROPERTIES[0]}
+            onClose={() => navigateTo('home')}
+            onBrowseProperties={() => navigateTo('properties')}
+            onLocateOnMap={handleLocateOnMap}
+            onAskAdvisorAbout={(prop) =>
+              handleOpenAdvisor(
+                `قيّم لي عقار "${prop.title}" في ${prop.cityName} بسعر ${prop.price.toLocaleString('en-US')} ر.س من حيث العائد والسعر العادل.`
+              )
+            }
             darkMode={darkMode}
           />
         </main>
@@ -475,21 +538,15 @@ export default function App() {
         </div>
       </footer>
 
-      {/* Modals & Drawers */}
-      <PropertyDetailModal
-        property={detailProperty}
-        onClose={() => setDetailProperty(null)}
-        onAskAdvisorAbout={(prop) =>
-          handleOpenAdvisor(`قيّم لي عقار "${prop.title}" في ${prop.cityName} بسعر ${prop.price.toLocaleString('en-US')} ر.س من حيث العائد والسعر العادل.`)
-        }
-        darkMode={darkMode}
-      />
-
+      {/* AI Advisor Slide-Over Drawer */}
       <AiAdvisorDrawer
         open={advisorOpen}
         onClose={() => setAdvisorOpen(false)}
         initialPrompt={advisorPrefill}
-        onOpenProperty={setDetailProperty}
+        onOpenProperty={(prop) => {
+          setAdvisorOpen(false);
+          openPropertyPage(prop);
+        }}
         darkMode={darkMode}
       />
     </div>

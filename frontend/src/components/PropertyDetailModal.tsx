@@ -1,6 +1,8 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
-  X,
+  ArrowRight,
+  Building2,
+  MapPin,
   ShieldCheck,
   Mountain,
   Thermometer,
@@ -18,6 +20,7 @@ import {
   calculateSaudiRett,
   formatSAR,
   getMojDeltaPct,
+  getPropertySeasonRanges,
 } from '../utils/spatialUtils';
 import { rustCreateBooking, rustMortgage } from '../api/rustBackend';
 import { PropertyLiveIntelPanel } from './LiveAsirIntelPanels';
@@ -25,6 +28,8 @@ import { PropertyLiveIntelPanel } from './LiveAsirIntelPanels';
 interface PropertyDetailModalProps {
   property: PropertyItem | null;
   onClose: () => void;
+  onBrowseProperties?: () => void;
+  onLocateOnMap?: (property: PropertyItem) => void;
   onAskAdvisorAbout: (property: PropertyItem) => void;
   darkMode: boolean;
 }
@@ -32,6 +37,8 @@ interface PropertyDetailModalProps {
 export const PropertyDetailModal: React.FC<PropertyDetailModalProps> = ({
   property,
   onClose,
+  onBrowseProperties,
+  onLocateOnMap,
   onAskAdvisorAbout,
   darkMode,
 }) => {
@@ -100,6 +107,7 @@ export const PropertyDetailModal: React.FC<PropertyDetailModalProps> = ({
   const rettAmount = rustMort?.rettAmount ?? calculateSaudiRett(property.price, isFirstHome);
   const pricePerSqm = Math.round(property.price / property.areaSqm);
   const mojDelta = getMojDeltaPct(property);
+  const seasons = getPropertySeasonRanges(property);
 
   const handleConfirmBooking = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -115,52 +123,79 @@ export const PropertyDetailModal: React.FC<PropertyDetailModalProps> = ({
   };
 
   return (
-    <div
-      className="fixed inset-0 z-[1200] flex items-center justify-center bg-[#04140F]/70 p-3 sm:p-6 backdrop-blur-md"
-      onClick={onClose}
+    <section
+      className={`asir-hero-mesh min-h-[82vh] py-6 pb-16 transition-colors ${
+        darkMode ? 'bg-[#061510] text-emerald-50' : 'bg-[#F7FAF8] text-[#0F172A]'
+      }`}
     >
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-label={property.title}
-        onClick={(e) => e.stopPropagation()}
-        className={`relative flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-[28px] border shadow-2xl ${
-          darkMode
-            ? 'border-emerald-900 bg-[#0B221B] text-emerald-50'
-            : 'border-emerald-200/80 bg-white text-[#0F172A]'
-        }`}
-      >
-        {/* Top Modal Header */}
-        <div
-          className={`flex items-center justify-between gap-3 border-b px-6 py-4 ${
-            darkMode ? 'border-emerald-900/70 bg-[#081A14]' : 'border-emerald-100 bg-[#F7FCF9]'
-          }`}
-        >
+      <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 space-y-5">
+        {/* Top Back Navigation Strip */}
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={onClose}
+              className={`inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-xs font-extrabold transition-all cursor-pointer ${
+                darkMode
+                  ? 'border-emerald-800 bg-[#0B221B] text-emerald-200 hover:bg-emerald-950'
+                  : 'border-[#D7E9DF] bg-white text-[#0F172A] hover:border-[#0A8746] hover:bg-[#EBF7F0] hover:text-[#0A8746]'
+              }`}
+            >
+              <ArrowRight className="h-4 w-4" />
+              <span>العودة إلى الخريطة الرئيسية</span>
+            </button>
+
+            {onBrowseProperties && (
+              <button
+                type="button"
+                onClick={onBrowseProperties}
+                className={`inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-xs font-bold transition-all cursor-pointer ${
+                  darkMode
+                    ? 'border-emerald-900 bg-[#081A14] text-emerald-200 hover:border-emerald-700'
+                    : 'border-[#E5EFEA] bg-white text-slate-600 hover:border-[#0A8746] hover:text-[#0A8746]'
+                }`}
+              >
+                <Building2 className="h-3.5 w-3.5" />
+                <span>كل العقارات</span>
+              </button>
+            )}
+
+            {onLocateOnMap && (
+              <button
+                type="button"
+                onClick={() => onLocateOnMap(property)}
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#EBF7F0] border border-[#D7E9DF] px-4 py-2 text-xs font-extrabold text-[#0A8746] hover:bg-[#DDF2E6] transition-all cursor-pointer dark:border-emerald-800 dark:bg-emerald-950 dark:text-emerald-300"
+              >
+                <MapPin className="h-3.5 w-3.5" />
+                <span>عرض موقع العقار على الخريطة</span>
+              </button>
+            )}
+          </div>
+
           <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold">
-            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100/90 px-3 py-1 text-emerald-900 dark:bg-emerald-950 dark:text-emerald-300">
-              <ShieldCheck className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+            <span className="inline-flex items-center gap-1 rounded-full bg-[#EBF7F0] px-3 py-1 text-[#0A8746] dark:bg-emerald-950 dark:text-emerald-300">
+              <ShieldCheck className="h-3.5 w-3.5" />
               رخصة إعلان فال: {property.falLicense}
             </span>
-            <span className="rounded-full bg-white border border-emerald-200/70 px-3 py-1 text-slate-600 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-200">
+            <span className="rounded-full bg-white border border-[#E5EFEA] px-3 py-1 text-slate-600 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-200">
               وساطة: {property.brokerLicense}
             </span>
-            <span className="hidden sm:inline-block rounded-full bg-green-50 border border-green-200/70 px-3 py-1 text-green-800 dark:border-green-900 dark:bg-green-950/60 dark:text-green-300">
+            <span className="hidden sm:inline-block rounded-full bg-white border border-[#D7E9DF] px-3 py-1 text-[#0A8746] dark:border-green-900 dark:bg-green-950/60 dark:text-green-300">
               {property.deedStatus}
             </span>
           </div>
-
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="إغلاق"
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-emerald-200/80 text-slate-500 hover:bg-emerald-50 hover:text-emerald-900 cursor-pointer dark:border-emerald-800 dark:hover:bg-emerald-950 dark:hover:text-white"
-          >
-            <X className="h-5 w-5" />
-          </button>
         </div>
 
-        {/* Scrollable Content */}
-        <div className="flex-1 overflow-y-auto p-6 space-y-6">
+        {/* Dedicated Full Property Card Container */}
+        <div
+          className={`asir-card overflow-hidden border ${
+            darkMode
+              ? 'border-emerald-900 bg-[#0B221B] text-emerald-50'
+              : 'border-[#E5EFEA] bg-white text-[#0F172A]'
+          }`}
+        >
+        {/* Main Page Content */}
+        <div className="p-6 sm:p-8 space-y-6">
           {/* Hero Media + Headline */}
           <div className="grid grid-cols-1 gap-5 md:grid-cols-12">
             <div className="md:col-span-6 overflow-hidden rounded-[22px] bg-[#071A14] h-60 md:h-auto">
@@ -244,14 +279,21 @@ export const PropertyDetailModal: React.FC<PropertyDetailModalProps> = ({
             </div>
             <div
               className={`rounded-2xl border p-4 ${
-                darkMode ? 'border-emerald-900/60 bg-emerald-950/40' : 'border-emerald-100 bg-[#F4FBF7]'
+                darkMode ? 'border-emerald-900/60 bg-emerald-950/40' : 'border-[#D7E9DF] bg-[#EBF7F0]/70'
               }`}
             >
-              <Thermometer className="h-4 w-4 text-green-500 mb-1.5" />
-              <span className="text-[11px] text-slate-500 block">متوسط حرارة الصيف</span>
-              <span className="font-display text-base font-black tabular-nums">
-                {property.summerTempC}° مئوية
-              </span>
+              <Thermometer className="h-4 w-4 text-[#0A8746] mb-1.5" />
+              <span className="text-[11px] text-slate-500 block">درجات الحرارة (صيفاً وشتاءً)</span>
+              <div className="mt-1 space-y-0.5 font-display text-xs font-black tabular-nums">
+                <div className="flex items-center justify-between text-[#0A8746] dark:text-emerald-300">
+                  <span>☀️ الصيف</span>
+                  <span dir="ltr">{seasons.summerRange}</span>
+                </div>
+                <div className="flex items-center justify-between text-[#1D4ED8] dark:text-sky-300">
+                  <span>❄️ الشتاء</span>
+                  <span dir="ltr">{seasons.winterRange}</span>
+                </div>
+              </div>
             </div>
             <div
               className={`rounded-2xl border p-4 ${
@@ -489,34 +531,32 @@ export const PropertyDetailModal: React.FC<PropertyDetailModalProps> = ({
           )}
         </div>
 
-        {/* Sticky Modal Footer Actions */}
+        {/* Page Footer Actions */}
         <div
-          className={`flex flex-wrap items-center justify-between gap-3 border-t px-6 py-4 ${
-            darkMode ? 'border-emerald-900/70 bg-[#081A14]' : 'border-emerald-100 bg-[#F7FCF9]'
+          className={`flex flex-wrap items-center justify-between gap-3 border-t px-6 sm:px-8 py-4 ${
+            darkMode ? 'border-emerald-900/70 bg-[#081A14]' : 'border-[#E5EFEA] bg-[#F7FAF8]'
           }`}
         >
           <button
             type="button"
-            onClick={() => {
-              onClose();
-              onAskAdvisorAbout(property);
-            }}
-            className="inline-flex items-center gap-2 rounded-full border border-emerald-300/80 bg-emerald-50 px-5 py-2.5 text-xs font-extrabold text-emerald-900 hover:bg-emerald-100 cursor-pointer dark:border-emerald-800 dark:bg-emerald-950 dark:text-emerald-300"
+            onClick={() => onAskAdvisorAbout(property)}
+            className="inline-flex items-center gap-2 rounded-full border border-[#D7E9DF] bg-[#EBF7F0] px-5 py-2.5 text-xs font-extrabold text-[#0A8746] hover:bg-[#DDF2E6] cursor-pointer dark:border-emerald-800 dark:bg-emerald-950 dark:text-emerald-300"
           >
-            <Sparkles className="h-4 w-4 text-emerald-600 dark:text-emerald-300" />
+            <Sparkles className="h-4 w-4 text-[#0A8746] dark:text-emerald-300" />
             <span>اسأل المستشار الذكي عن هذا العقار</span>
           </button>
 
           <button
             type="button"
             onClick={() => setShowBooking(true)}
-            className="inline-flex items-center gap-2 rounded-full bg-[#0A8746] hover:bg-[#08703A] px-6 py-2.5 text-sm font-extrabold text-white shadow-md shadow-[#0A8746]/30 hover:brightness-105 cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-full bg-[#0A8746] hover:bg-[#08703A] px-6 py-2.5 text-sm font-extrabold text-white shadow-md shadow-[#0A8746]/30 transition-all cursor-pointer"
           >
             <Calendar className="h-4 w-4" />
             <span>حجز معاينة ميدانية</span>
           </button>
         </div>
       </div>
-    </div>
+      </div>
+    </section>
   );
 };

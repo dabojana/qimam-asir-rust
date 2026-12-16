@@ -238,3 +238,77 @@ export function getSarawatCorridorCoords(): [number, number][] {
     .sort((a, b) => a.corridorOrder - b.corridorOrder)
     .map((c) => [c.lat, c.lng]);
 }
+
+export interface PropertySeasonClimate {
+  summerRange: string;
+  winterRange: string;
+  summerCompact: string;
+  winterCompact: string;
+  climateTag: string;
+}
+
+/**
+ * Meteorologically accurate Summer & Winter temperature ranges across Asir highland elevations
+ */
+export function getPropertySeasonRanges(prop: PropertyItem): PropertySeasonClimate {
+  if (prop.elevationM >= 2600 || prop.id.includes('soudah')) {
+    return {
+      summerRange: '12° – 23°C',
+      winterRange: '-2° – 14°C',
+      summerCompact: '12°–23°',
+      winterCompact: '-2°–14°',
+      climateTag: 'قمة جبلية باردة جداً شتاءً',
+    };
+  }
+  switch (prop.cityId) {
+    case 'namas':
+      return {
+        summerRange: '14° – 25°C',
+        winterRange: '-2° – 15°C',
+        summerCompact: '14°–25°',
+        winterCompact: '-2°–15°',
+        climateTag: 'مصيف ضبابي · صقيع شتوي أحياناً',
+      };
+    case 'balasmar':
+      return {
+        summerRange: '14° – 26°C',
+        winterRange: '-1° – 15°C',
+        summerCompact: '14°–26°',
+        winterCompact: '-1°–15°',
+        climateTag: 'غابات عرعر · بارد شتاءً',
+      };
+    case 'balahmar':
+      return {
+        summerRange: '15° – 26°C',
+        winterRange: '0° – 16°C',
+        summerCompact: '15°–26°',
+        winterCompact: '0°–16°',
+        climateTag: 'معتدل صيفاً · بارد شتاءً',
+      };
+    case 'tanomah':
+      return {
+        summerRange: '15° – 27°C',
+        winterRange: '1° – 17°C',
+        summerCompact: '15°–27°',
+        winterCompact: '1°–17°',
+        climateTag: 'مناخ ريفي معتدل صيفاً',
+      };
+    case 'rijal-almaa':
+      return {
+        summerRange: '21° – 32°C',
+        winterRange: '10° – 22°C',
+        summerCompact: '21°–32°',
+        winterCompact: '10°–22°',
+        climateTag: 'مشتى دافئ مثالي للسياحة الشتوية',
+      };
+    default:
+      // Abha (Mahalah / Manhal)
+      return {
+        summerRange: '16° – 28°C',
+        winterRange: '2° – 18°C',
+        summerCompact: '16°–28°',
+        winterCompact: '2°–18°',
+        climateTag: 'مناخ عائلي متوازن طوال العام',
+      };
+  }
+}

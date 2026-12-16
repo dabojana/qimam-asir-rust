@@ -20,7 +20,7 @@ import {
   PropertyItem,
   PropertyType,
 } from '../data/asirData';
-import { formatSAR, getMojDeltaPct } from '../utils/spatialUtils';
+import { formatSAR, getMojDeltaPct, getPropertySeasonRanges } from '../utils/spatialUtils';
 import { ComparisonGoal, generateComparisonVerdict } from '../utils/aiEngine';
 import { CityLiveWeatherBadge, rustCompareVerdict } from '../api/rustBackend';
 
@@ -409,6 +409,22 @@ export const PropertyCatalogSection: React.FC<PropertyCatalogSectionProps> = ({
                     <h3 className="mt-2.5 font-display text-xl font-black leading-snug">
                       {prop.title}
                     </h3>
+
+                    {(() => {
+                      const s = getPropertySeasonRanges(prop);
+                      return (
+                        <div className="mt-2.5 grid grid-cols-2 gap-2 text-[11px] font-extrabold tabular-nums">
+                          <span className="flex items-center justify-between rounded-xl border border-[#D7E9DF] bg-[#EBF7F0] px-2.5 py-1 text-[#0A8746] dark:border-emerald-800/80 dark:bg-emerald-950/50 dark:text-emerald-300">
+                            <span>☀️ الصيف</span>
+                            <span dir="ltr">{s.summerRange}</span>
+                          </span>
+                          <span className="flex items-center justify-between rounded-xl border border-blue-200/80 bg-[#EFF6FF] px-2.5 py-1 text-[#1D4ED8] dark:border-sky-900/70 dark:bg-sky-950/40 dark:text-sky-300">
+                            <span>❄️ الشتاء</span>
+                            <span dir="ltr">{s.winterRange}</span>
+                          </span>
+                        </div>
+                      );
+                    })()}
 
                     <p
                       className={`mt-2 line-clamp-2 text-sm leading-relaxed ${

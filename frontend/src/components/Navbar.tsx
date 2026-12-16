@@ -12,7 +12,7 @@ import {
   Moon,
 } from 'lucide-react';
 
-export type AppPage = 'home' | 'properties' | 'analytics';
+export type AppPage = 'home' | 'properties' | 'analytics' | 'property';
 
 interface NavbarProps {
   activePage: AppPage;
