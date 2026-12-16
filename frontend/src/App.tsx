@@ -16,7 +16,8 @@ import {
   PropertyItem,
   PropertyType,
 } from './data/asirData';
-import { AppPage, Navbar } from './components/Navbar';
+import { AppPage, Navbar, QimamAsirLogoMark } from './components/Navbar';
+import { AsirHeroBanner, AsirTrustStatsBar } from './components/AsirHeroBanner';
 import { SpatialHeatmapSection } from './components/SpatialHeatmapSection';
 import { MojTickerAndElevation } from './components/MojTickerAndElevation';
 import {
@@ -212,6 +213,17 @@ export default function App() {
          ========================================================= */}
       {activePage === 'home' && (
         <main>
+          <AsirHeroBanner
+            onSelectCity={setSelectedCity}
+            onFocusProperty={setFocusedPropertyId}
+            onOpenProperty={openPropertyPage}
+            onJumpToMap={() => {
+              const el = document.getElementById('spatial-map');
+              if (el) el.scrollIntoView({ behavior: 'smooth' });
+            }}
+            darkMode={darkMode}
+          />
+
           <SpatialHeatmapSection
             properties={filteredProperties}
             selectedCity={selectedCity}
@@ -228,6 +240,8 @@ export default function App() {
             weatherByCity={weatherByCity}
             darkMode={darkMode}
           />
+
+          <AsirTrustStatsBar darkMode={darkMode} />
 
           <LiveAsirClimateAndWikiSection
             selectedCity={selectedCity}
@@ -436,8 +450,8 @@ export default function App() {
           <div className="grid grid-cols-1 gap-8 md:grid-cols-12">
             <div className="md:col-span-5 space-y-3.5">
               <div className="flex items-center gap-3 text-white">
-                <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-[#0A8746] to-[#16A34A] text-white shadow-md">
-                  <Mountain className="h-5 w-5 stroke-[2.4]" />
+                <div className="flex h-11 w-12 items-center justify-center rounded-2xl bg-white/95 p-1.5 shadow-md">
+                  <QimamAsirLogoMark className="h-full w-full" />
                 </div>
                 <span className="font-display text-xl font-black">قمم عسير العقارية</span>
               </div>

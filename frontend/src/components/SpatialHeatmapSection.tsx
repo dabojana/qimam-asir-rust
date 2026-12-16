@@ -642,119 +642,159 @@ export const SpatialHeatmapSection: React.FC<SpatialHeatmapSectionProps> = ({
       }`}
     >
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
-        {/* Compact Top Filter & Seasonal Climate Bar (No bulky hero texts) */}
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-          {/* Inline Glass Pill Filter & Action Bar */}
-          <div
-            className={`flex flex-wrap items-center gap-2 rounded-[20px] border p-1.5 shadow-[0_8px_24px_-12px_rgba(15,23,42,0.1)] backdrop-blur-xl ${
-              darkMode
-                ? 'border-emerald-900/70 bg-[#0B221B]/95'
-                : 'border-[#E5EFEA] bg-white/95'
-            }`}
-          >
-            <select
-              aria-label="اختر المدينة"
-              value={selectedCity}
-              onChange={(e) => handleCityQuickSelect(e.target.value as CityId)}
-              className={`rounded-2xl border px-4 py-2.5 text-sm font-bold outline-none transition-colors cursor-pointer ${
+        {/* Horizontal Category Pills + Quick Analysis Rail matching Full Mockup */}
+        <div className="mb-4 space-y-2.5">
+          <div className="flex flex-wrap items-center justify-between gap-2.5">
+            {/* Quick Analysis Tools Pill Rail (Right) */}
+            <div
+              className={`inline-flex flex-wrap items-center gap-1.5 rounded-2xl border p-1.5 shadow-xs ${
                 darkMode
-                  ? 'border-emerald-900 bg-[#071813] text-emerald-50'
-                  : 'border-emerald-100 bg-emerald-50/50 text-[#0F172A] hover:bg-emerald-50'
+                  ? 'border-emerald-900/70 bg-[#0B221B]'
+                  : 'border-[#E5EFEA] bg-white'
               }`}
             >
-              <option value="all">كل محور عسير (6 مدن)</option>
-              {ASIR_CITIES.map((c) => (
-                <option key={c.id} value={c.id}>
-                  {c.name}
-                </option>
-              ))}
-            </select>
+              <button
+                type="button"
+                onClick={() => {
+                  setLayerMetric('prices');
+                  setSidebarTab('scope');
+                }}
+                className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-extrabold transition-all cursor-pointer ${
+                  sidebarTab === 'scope' && layerMetric === 'prices'
+                    ? 'bg-[#EBF7F0] text-[#0A8746] dark:bg-emerald-900/70 dark:text-emerald-300'
+                    : 'text-slate-600 hover:bg-[#F4FAF7] dark:text-emerald-200/75'
+                }`}
+              >
+                <TrendingUp className="h-3.5 w-3.5 text-[#0A8746]" />
+                <span>مؤشر الأسعار</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setScanModeActive(true);
+                  setSidebarTab('radar');
+                }}
+                className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-extrabold transition-all cursor-pointer ${
+                  sidebarTab === 'radar'
+                    ? 'bg-[#EBF7F0] text-[#0A8746] dark:bg-emerald-900/70 dark:text-emerald-300'
+                    : 'text-slate-600 hover:bg-[#F4FAF7] dark:text-emerald-200/75'
+                }`}
+              >
+                <Radar className="h-3.5 w-3.5 text-[#0A8746]" />
+                <span>تحليل المنطقة</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setSidebarTab('route')}
+                className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-extrabold transition-all cursor-pointer ${
+                  sidebarTab === 'route'
+                    ? 'bg-[#EBF7F0] text-[#0A8746] dark:bg-emerald-900/70 dark:text-emerald-300'
+                    : 'text-slate-600 hover:bg-[#F4FAF7] dark:text-emerald-200/75'
+                }`}
+              >
+                <RouteIcon className="h-3.5 w-3.5 text-[#0A8746]" />
+                <span>زمن الوصول</span>
+              </button>
+            </div>
 
-            <select
-              aria-label="اختر نوع العقار"
-              value={selectedType}
-              onChange={(e) => onSelectType(e.target.value as PropertyType | 'all')}
-              className={`rounded-2xl border px-4 py-2.5 text-sm font-bold outline-none transition-colors cursor-pointer ${
+            {/* Horizontal Property Category Tabs (Center — matching mockup!) */}
+            <div
+              className={`flex flex-wrap items-center gap-1.5 rounded-2xl border p-1.5 shadow-xs ${
                 darkMode
-                  ? 'border-emerald-900 bg-[#071813] text-emerald-50'
-                  : 'border-emerald-100 bg-emerald-50/50 text-[#0F172A] hover:bg-emerald-50'
+                  ? 'border-emerald-900/70 bg-[#0B221B]'
+                  : 'border-[#E5EFEA] bg-white'
               }`}
             >
-              <option value="all">جميع أنواع العقار</option>
+              <button
+                type="button"
+                onClick={() => onSelectType('all')}
+                className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-1.5 text-xs font-extrabold transition-all cursor-pointer ${
+                  selectedType === 'all'
+                    ? 'bg-[#0A8746] text-white shadow-sm'
+                    : 'text-slate-600 hover:bg-[#EBF7F0] hover:text-[#0A8746] dark:text-emerald-200/80'
+                }`}
+              >
+                <Layers className="h-3.5 w-3.5" />
+                <span>الكل ({properties.length})</span>
+              </button>
               {PROPERTY_TYPES.map((t) => (
-                <option key={t} value={t}>
-                  {t}
-                </option>
+                <button
+                  key={t}
+                  type="button"
+                  onClick={() => onSelectType(t)}
+                  className={`inline-flex items-center gap-1 rounded-xl px-3 py-1.5 text-xs font-extrabold transition-all cursor-pointer ${
+                    selectedType === t
+                      ? 'bg-[#0A8746] text-white shadow-sm'
+                      : 'text-slate-600 hover:bg-[#EBF7F0] hover:text-[#0A8746] dark:text-emerald-200/80'
+                  }`}
+                >
+                  <span>{t}</span>
+                </button>
               ))}
-            </select>
+            </div>
 
-            <button
-              type="button"
-              onClick={() => onOpenPropertiesPage?.()}
-              className="inline-flex items-center gap-2 rounded-2xl bg-[#0A8746] px-5 py-2.5 text-sm font-bold text-white shadow-sm transition-all hover:bg-[#08703A] active:scale-[0.98] cursor-pointer"
-            >
-              <Search className="h-4 w-4 text-white" />
-              <span className="tabular-nums">استعراض العقارات ({properties.length})</span>
-            </button>
+            {/* Compact City Selector + Seasonal Bubble Switcher (Left) */}
+            <div className="flex flex-wrap items-center gap-2">
+              <select
+                aria-label="اختر المدينة"
+                value={selectedCity}
+                onChange={(e) => handleCityQuickSelect(e.target.value as CityId)}
+                className={`rounded-2xl border px-3.5 py-2 text-xs font-extrabold outline-none transition-colors cursor-pointer shadow-xs ${
+                  darkMode
+                    ? 'border-emerald-900 bg-[#0B221B] text-emerald-50'
+                    : 'border-[#E5EFEA] bg-white text-[#0F172A] hover:border-[#0A8746]'
+                }`}
+              >
+                <option value="all">كل مدن عسير (6)</option>
+                {ASIR_CITIES.map((c) => (
+                  <option key={c.id} value={c.id}>
+                    {c.name}
+                  </option>
+                ))}
+              </select>
 
-            <button
-              type="button"
-              onClick={() => onOpenAdvisor()}
-              className={`inline-flex items-center gap-1.5 rounded-2xl border px-4 py-2.5 text-sm font-extrabold transition-all cursor-pointer ${
-                darkMode
-                  ? 'border-emerald-500/40 bg-emerald-950/60 text-emerald-300 hover:bg-emerald-900/60'
-                  : 'border-[#D7E9DF] bg-[#EBF7F0] text-[#0A8746] hover:bg-[#DDF2E6]'
-              }`}
-            >
-              <Sparkles className="h-4 w-4 text-[#0A8746] dark:text-emerald-300" />
-              <span>استشارة ذكية</span>
-            </button>
-          </div>
-
-          {/* Seasonal Bubble Switcher: Live Now | Summer | Winter */}
-          <div
-            className={`inline-flex items-center gap-1 rounded-[18px] border p-1 ${
-              darkMode
-                ? 'border-emerald-900/70 bg-[#0B221B]'
-                : 'border-[#E5EFEA] bg-white shadow-sm'
-            }`}
-          >
-            <span className="px-2 text-[11px] font-extrabold text-slate-500 dark:text-emerald-200/70 hidden sm:inline">
-              فقاعات الطقس:
-            </span>
-            <button
-              type="button"
-              onClick={() => setBubbleWeatherMode('live')}
-              className={`rounded-xl px-3 py-1.5 text-xs font-extrabold transition-all cursor-pointer ${
-                bubbleWeatherMode === 'live'
-                  ? 'bg-[#0A8746] text-white shadow-sm'
-                  : 'text-slate-600 hover:bg-[#F4FAF7] dark:text-emerald-200/75'
-              }`}
-            >
-              🟢 الآن
-            </button>
-            <button
-              type="button"
-              onClick={() => setBubbleWeatherMode('summer')}
-              className={`rounded-xl px-3 py-1.5 text-xs font-extrabold transition-all cursor-pointer ${
-                bubbleWeatherMode === 'summer'
-                  ? 'bg-[#0A8746] text-white shadow-sm'
-                  : 'text-slate-600 hover:bg-[#EBF7F0] dark:text-emerald-200/75'
-              }`}
-            >
-              ☀️ الصيف
-            </button>
-            <button
-              type="button"
-              onClick={() => setBubbleWeatherMode('winter')}
-              className={`rounded-xl px-3 py-1.5 text-xs font-extrabold transition-all cursor-pointer ${
-                bubbleWeatherMode === 'winter'
-                  ? 'bg-[#1D4ED8] text-white shadow-sm'
-                  : 'text-slate-600 hover:bg-[#EFF6FF] dark:text-emerald-200/75'
-              }`}
-            >
-              ❄️ الشتاء
-            </button>
+              <div
+                className={`inline-flex items-center gap-1 rounded-2xl border p-1 shadow-xs ${
+                  darkMode
+                    ? 'border-emerald-900/70 bg-[#0B221B]'
+                    : 'border-[#E5EFEA] bg-white'
+                }`}
+              >
+                <button
+                  type="button"
+                  onClick={() => setBubbleWeatherMode('live')}
+                  className={`rounded-xl px-2.5 py-1.5 text-[11px] font-extrabold transition-all cursor-pointer ${
+                    bubbleWeatherMode === 'live'
+                      ? 'bg-[#0A8746] text-white shadow-sm'
+                      : 'text-slate-600 hover:bg-[#F4FAF7] dark:text-emerald-200/75'
+                  }`}
+                >
+                  🟢 الآن
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setBubbleWeatherMode('summer')}
+                  className={`rounded-xl px-2.5 py-1.5 text-[11px] font-extrabold transition-all cursor-pointer ${
+                    bubbleWeatherMode === 'summer'
+                      ? 'bg-[#0A8746] text-white shadow-sm'
+                      : 'text-slate-600 hover:bg-[#EBF7F0] dark:text-emerald-200/75'
+                  }`}
+                >
+                  ☀️ الصيف
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setBubbleWeatherMode('winter')}
+                  className={`rounded-xl px-2.5 py-1.5 text-[11px] font-extrabold transition-all cursor-pointer ${
+                    bubbleWeatherMode === 'winter'
+                      ? 'bg-[#1D4ED8] text-white shadow-sm'
+                      : 'text-slate-600 hover:bg-[#EFF6FF] dark:text-emerald-200/75'
+                  }`}
+                >
+                  ❄️ الشتاء
+                </button>
+              </div>
+            </div>
           </div>
         </div>
 
