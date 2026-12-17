@@ -17,7 +17,7 @@ import {
   PropertyType,
 } from './data/asirData';
 import { AppPage, Navbar, QimamAsirLogoMark } from './components/Navbar';
-import { AsirHeroBanner, AsirTrustStatsBar } from './components/AsirHeroBanner';
+import { AsirTrustStatsBar } from './components/AsirHeroBanner';
 import { SpatialHeatmapSection } from './components/SpatialHeatmapSection';
 import { MojTickerAndElevation } from './components/MojTickerAndElevation';
 import {
@@ -197,7 +197,7 @@ export default function App() {
     <div
       dir="rtl"
       className={`min-h-screen transition-colors ${
-        darkMode ? 'dark bg-[#061510] text-emerald-50' : 'bg-[#F7FAF8] text-[#0F172A]'
+        darkMode ? 'dark bg-[#061510] text-emerald-50' : 'bg-[#F1F6F3] text-[#0F241B]'
       }`}
     >
       <Navbar
@@ -213,21 +213,10 @@ export default function App() {
       />
 
       {/* =========================================================
-          PAGE 1: الصفحة الرئيسية — الخريطة على الشمال والعقار على اليمين
+          PAGE 1: الصفحة الرئيسية — الهيرو الذهبي + لوحة Bento المكانية
          ========================================================= */}
       {activePage === 'home' && (
         <main>
-          <AsirHeroBanner
-            onSelectCity={setSelectedCity}
-            onFocusProperty={setFocusedPropertyId}
-            onOpenProperty={openPropertyPage}
-            onJumpToMap={() => {
-              const el = document.getElementById('spatial-map');
-              if (el) el.scrollIntoView({ behavior: 'smooth' });
-            }}
-            darkMode={darkMode}
-          />
-
           <SpatialHeatmapSection
             properties={filteredProperties}
             selectedCity={selectedCity}
@@ -345,7 +334,7 @@ export default function App() {
           PAGE 2: صفحة العقارات المستقلة (بصفحات Pagination)
          ========================================================= */}
       {activePage === 'properties' && (
-        <main>
+        <main className="pt-4">
           <PropertyCatalogSection
             properties={filteredProperties}
             allProperties={PROPERTIES}
@@ -390,7 +379,7 @@ export default function App() {
           PAGE 3: صفحة التحليل والصفقات المستقلة
          ========================================================= */}
       {activePage === 'analytics' && (
-        <main>
+        <main className="pt-4">
           <AnalyticsPageHeader
             compareCount={compareIds.length}
             onGoHome={() => navigateTo('home')}
@@ -432,7 +421,7 @@ export default function App() {
           PAGE 4: صفحة العقار المستقلة الكاملة (#/property/:id)
          ========================================================= */}
       {activePage === 'property' && (
-        <main>
+        <main className="pt-4">
           <PropertyDetailModal
             property={detailProperty ?? PROPERTIES[0]}
             onClose={() => navigateTo('home')}
@@ -452,7 +441,7 @@ export default function App() {
           PAGE 5: صفحة الاستثمار ودليل النطاقات (#/invest)
          ========================================================= */}
       {activePage === 'invest' && (
-        <main>
+        <main className="pt-4">
           <InvestmentZonePage
             onGoHome={() => navigateTo('home')}
             onOpenProperty={openPropertyPage}

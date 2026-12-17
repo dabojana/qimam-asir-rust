@@ -260,7 +260,7 @@ pub fn properties() -> Vec<PropertyItem> {
             bathrooms: Some(7),
             lat: 19.1465,
             lng: 42.1195,
-            image: Some("https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=85".into()),
+            image: Some("/images/villa_soudah_cliff.jpg".into()),
             is_land_plot: None,
             survey_code: None,
             survey_dimensions: None,

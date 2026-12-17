@@ -11,13 +11,16 @@
     --font-sans: 'Tajawal', sans-serif;
     --font-display: 'Cairo', sans-serif;
     --asir-brand: #0a8746;
+    --asir-brand-deep: #0a5b39;
     --asir-brand-hover: #08703a;
     --asir-brand-soft: #ebf7f0;
-    --asir-ink: #0f172a;
-    --asir-muted: #64748b;
-    --asir-border: #e5efea;
-    --asir-bg: #f7faf8;
-    --asir-pine: #0b1f16;
+    --asir-gold: #c8a262;
+    --asir-gold-soft: #f7efe0;
+    --asir-ink: #0f241b;
+    --asir-muted: #5b7066;
+    --asir-border: #dce9e1;
+    --asir-bg: #f1f6f3;
+    --asir-forest: #0a3c29;
   }
 
   html,
@@ -49,12 +52,39 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Executive crisp white cards matching reference design */
-.asir-card {
-  border-radius: 22px;
+/* Luxury brushed champagne-gold text gradient for hero headline */
+.asir-gold-text {
+  background: linear-gradient(180deg, #f7e6bf 0%, #dfc084 55%, #c59b52 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Floating glassmorphism capsule (Navbar & AI Search) */
+.asir-glass-capsule {
+  background: rgba(251, 249, 244, 0.86);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(212, 184, 134, 0.52);
   box-shadow:
-    0 1px 2px rgba(15, 23, 42, 0.04),
-    0 10px 28px -14px rgba(15, 23, 42, 0.08);
+    0 14px 36px -12px rgba(7, 39, 26, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.dark .asir-glass-capsule {
+  background: rgba(9, 34, 25, 0.86);
+  border: 1px solid rgba(200, 162, 98, 0.32);
+  box-shadow:
+    0 14px 38px -12px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* Executive crisp white cards matching Bento mockup */
+.asir-card {
+  border-radius: 24px;
+  box-shadow:
+    0 1px 2px rgba(10, 59, 40, 0.05),
+    0 14px 32px -16px rgba(10, 59, 40, 0.14);
 }
 
 .asir-card-hover {
@@ -66,21 +96,21 @@
 .asir-card-hover:hover {
   transform: translateY(-3px);
   box-shadow:
-    0 2px 6px rgba(10, 135, 70, 0.08),
-    0 20px 40px -16px rgba(10, 135, 70, 0.16);
+    0 4px 10px rgba(10, 135, 70, 0.09),
+    0 22px 44px -16px rgba(10, 135, 70, 0.18);
 }
 
-/* Soft mint-ice top wash fading to clean cool white */
+/* Soft mint-ice wash for secondary pages */
 .asir-hero-mesh {
   background-image:
     radial-gradient(ellipse 65% 50% at 50% 0%, rgba(10, 135, 70, 0.09), transparent 70%),
-    linear-gradient(180deg, #e9f7ef 0%, #f3faf6 42%, #f7faf8 100%);
+    linear-gradient(180deg, #e9f5ee 0%, #f1f6f3 42%, #f4f8f5 100%);
 }
 
 .dark .asir-hero-mesh {
   background-image:
     radial-gradient(ellipse 60% 45% at 85% 0%, rgba(10, 135, 70, 0.18), transparent 65%),
-    radial-gradient(ellipse 50% 40% at 12% 10%, rgba(16, 185, 129, 0.1), transparent 65%);
+    radial-gradient(ellipse 50% 40% at 12% 10%, rgba(200, 162, 98, 0.09), transparent 65%);
 }
 
 /* Custom Leaflet & Recharts overrides */
@@ -91,8 +121,22 @@
 }
 
 .leaflet-container {
-  background: #edf5f1;
+  background: #18201d;
   z-index: 1;
+}
+
+.leaflet-container.asir-light-tiles {
+  background: #edf5f1;
+}
+
+/* Authentic Dark-Charcoal Topographic GIS styling on Esri World Topo Map (zero API key/watermark!) */
+.asir-dark-gis .leaflet-tile-pane {
+  filter: invert(93%) hue-rotate(180deg) brightness(0.76) contrast(1.18) saturate(0.32);
+}
+
+.asir-dark-gis.leaflet-container,
+.asir-dark-gis .leaflet-container {
+  background: #171e1b;
 }
 
 .recharts-wrapper,
@@ -104,16 +148,16 @@
   border: none !important;
   border-radius: 14px !important;
   overflow: hidden;
-  box-shadow: 0 8px 22px -6px rgba(15, 23, 42, 0.18) !important;
+  box-shadow: 0 10px 26px -6px rgba(7, 29, 21, 0.35) !important;
 }
 
 .leaflet-control-zoom a {
-  background: rgba(255, 255, 255, 0.96) !important;
-  color: #0f172a !important;
-  border-color: #e5efea !important;
-  width: 34px !important;
-  height: 34px !important;
-  line-height: 34px !important;
+  background: rgba(255, 255, 255, 0.94) !important;
+  color: #0f241b !important;
+  border-color: #dce9e1 !important;
+  width: 32px !important;
+  height: 32px !important;
+  line-height: 32px !important;
   font-weight: 800 !important;
 }
 
@@ -126,7 +170,7 @@
   padding: 0 !important;
   border-radius: 20px !important;
   overflow: hidden;
-  box-shadow: 0 22px 48px -12px rgba(15, 23, 42, 0.24) !important;
+  box-shadow: 0 24px 52px -12px rgba(7, 29, 21, 0.38) !important;
   border: 1px solid #d7e9df;
 }
 
@@ -163,76 +207,113 @@
   color: #ffffff !important;
 }
 
+/* Luxury Map Price Pills matching the floating pins in Bento GIS Map */
 .asir-price-pill {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 6px 12px;
-  border-radius: 9999px;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 10px;
   font-family: var(--font-display);
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 800;
   white-space: nowrap;
   cursor: pointer;
   transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, background 0.2s ease;
-  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14), 0 0 0 1px #dceae2;
-  border: 2px solid #ffffff;
-  background: #ffffff;
-  color: #0f172a;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.34), 0 0 0 1px rgba(255, 255, 255, 0.72);
+  border: 1.5px solid #ffffff;
+  background: rgba(255, 255, 255, 0.96);
+  color: #0f241b;
 }
 
 .asir-price-pill:hover {
-  transform: translateY(-2px) scale(1.05);
-  box-shadow: 0 10px 24px rgba(10, 135, 70, 0.26), 0 0 0 2px rgba(10, 135, 70, 0.35);
+  transform: translateY(-2px) scale(1.06);
+  box-shadow: 0 12px 26px rgba(16, 185, 129, 0.35), 0 0 0 2px rgba(52, 211, 153, 0.55);
 }
 
 .asir-price-pill.is-active {
-  background: #0a8746;
+  background: linear-gradient(135deg, #0b7a49 0%, #0e9f5d 100%);
   color: #ffffff;
-  border-color: #ffffff;
-  transform: scale(1.1);
-  box-shadow: 0 10px 26px rgba(10, 135, 70, 0.45), 0 0 0 3px rgba(10, 135, 70, 0.25);
+  border-color: rgba(255, 255, 255, 0.94);
+  transform: scale(1.08);
+  box-shadow:
+    0 0 24px rgba(16, 185, 129, 0.72),
+    0 10px 24px rgba(0, 0, 0, 0.42);
 }
 
 .asir-price-pill .tier-dot {
-  width: 8px;
-  height: 8px;
+  width: 6.5px;
+  height: 6.5px;
   border-radius: 9999px;
   flex-shrink: 0;
 }
 
 .asir-price-pill.is-active .tier-dot {
-  background: #ffffff !important;
-  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.3);
+  background: #f5dfad !important;
+  box-shadow: 0 0 0 3px rgba(245, 223, 173, 0.3);
 }
 
 .asir-marker-wrap {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 0;
   white-space: nowrap;
+}
+
+.asir-pin-weather-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 1.5px 6px;
+  margin-right: 2px;
+  border-radius: 9999px;
+  font-size: 10px;
+  font-weight: 800;
+  background: #ebf7f0;
+  color: #0a6e43;
+}
+
+.asir-price-pill.is-active .asir-pin-weather-chip {
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+}
+
+.asir-pin-weather-chip.is-summer {
+  background: #e2f5ea;
+  color: #0a6e43;
+}
+
+.asir-pin-weather-chip.is-winter {
+  background: #e6f0ff;
+  color: #1d4ed8;
+}
+
+.asir-price-pill.is-active .asir-pin-weather-chip.is-summer,
+.asir-price-pill.is-active .asir-pin-weather-chip.is-winter {
+  background: rgba(255, 255, 255, 0.24);
+  color: #ffffff;
 }
 
 .asir-weather-bubble {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 4px 9px;
+  gap: 3px;
+  padding: 4px 8px;
   border-radius: 9999px;
   font-family: var(--font-display);
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 800;
-  color: #0a8746;
-  background: rgba(255, 255, 255, 0.96);
+  color: #0a5b39;
+  background: rgba(255, 255, 255, 0.95);
   border: 1.5px solid #a7dfc0;
-  box-shadow: 0 6px 16px rgba(10, 135, 70, 0.18);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
   backdrop-filter: blur(8px);
 }
 
 .asir-weather-bubble.is-summer {
   background: #ebf7f0;
-  color: #0a8746;
-  border-color: #0a8746;
+  color: #0a6e43;
+  border-color: #10b981;
 }
 
 .asir-weather-bubble.is-winter {
@@ -251,7 +332,7 @@
   background: #0a8746;
   color: #ffffff;
   border: 2.5px solid #ffffff;
-  box-shadow: 0 8px 18px rgba(10, 135, 70, 0.32);
+  box-shadow: 0 8px 18px rgba(10, 135, 70, 0.36);
   font-size: 13px;
 }
 
