@@ -342,3 +342,106 @@ export async function rustLiveCitiesWeather(): Promise<CityLiveWeatherBadge[] | 
     return null;
   }
 }
+
+export interface ZonePriceBreakdown {
+  propertyType: string;
+  avgAreaSqm: number;
+  avgPricePerSqm: number;
+  avgTotalPrice: number;
+  expectedRoiPct: number;
+  demandLevel: string;
+}
+
+export interface ZoneAmenityStat {
+  id: string;
+  label: string;
+  emoji: string;
+  count: number;
+  scorePct: number;
+  highlights: string;
+}
+
+export interface ZoneYearlyTrend {
+  year: string;
+  landPerSqm: number;
+  builtPerSqm: number;
+  isForecast: boolean;
+}
+
+export interface InvestmentZoneGuide {
+  id: string;
+  code: string;
+  zoneTier: string;
+  name: string;
+  subtitle: string;
+  cityIds: string[];
+  areaSqKm: number;
+  distanceFromAbhaKm: number;
+  elevationRangeM: string;
+  summerRangeC: string;
+  winterRangeC: string;
+  avgLandPerSqm: number;
+  avgBuiltPerSqm: number;
+  annualGrowthPct: number;
+  tourismRoiRange: string;
+  avgRoiPct: number;
+  summerOccupancyPct: number;
+  annualOccupancyPct: number;
+  paybackYears: number;
+  centerLat: number;
+  centerLng: number;
+  polygon: [number, number][];
+  overview: string;
+  vision2030Drivers: string[];
+  investorHighlights: string[];
+  riskNotes: string[];
+  priceBreakdown: ZonePriceBreakdown[];
+  amenities: ZoneAmenityStat[];
+  yearlyTrends: ZoneYearlyTrend[];
+}
+
+export interface InvestmentSimResult {
+  zoneName: string;
+  strategyLabel: string;
+  budgetSar: number;
+  horizonYears: number;
+  annualNetIncome: number;
+  totalRentalIncome: number;
+  projectedAssetValue: number;
+  capitalGain: number;
+  totalNetProfit: number;
+  totalRoiPct: number;
+  annualizedReturnPct: number;
+  estimatedAreaSqm: number;
+  recommendation: string;
+  matchingProperties: PropertyItem[];
+}
+
+export async function rustInvestmentZones(): Promise<InvestmentZoneGuide[] | null> {
+  try {
+    const res = await fetch('/api/investment/zones');
+    if (!res.ok) return null;
+    return await res.json();
+  } catch {
+    return null;
+  }
+}
+
+export async function rustSimulateInvestment(params: {
+  zoneId: string;
+  budgetSar: number;
+  strategy: 'land' | 'chalet' | 'villa' | 'commercial';
+  horizonYears: number;
+}): Promise<InvestmentSimResult | null> {
+  try {
+    const res = await fetch('/api/investment/simulate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(params),
+    });
+    if (!res.ok) return null;
+    return await res.json();
+  } catch {
+    return null;
+  }
+}

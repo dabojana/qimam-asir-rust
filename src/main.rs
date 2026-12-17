@@ -1,5 +1,6 @@
 mod ai_engine;
 mod data;
+mod investment;
 mod live_intel;
 mod models;
 mod spatial;
@@ -21,6 +22,7 @@ use tower_http::{
     services::{ServeDir, ServeFile},
 };
 
+use crate::investment::{InvestmentSimRequest, InvestmentSimResult, InvestmentZoneGuide};
 use crate::live_intel::{
     CityLiveWeatherBadge, LiveClimateIntel, LiveIntelService, WikiCityGuide,
 };
@@ -40,6 +42,7 @@ struct AppState {
     nearby_pois: Vec<NearbyPoi>,
     moj_monthly_trends: Vec<MojMonthlyTrend>,
     property_types: Vec<String>,
+    investment_zones: Vec<InvestmentZoneGuide>,
     moj_deals: RwLock<Vec<MojDealRecord>>,
     bookings: RwLock<Vec<ViewingBooking>>,
     deal_seq: AtomicU64,
@@ -406,6 +409,23 @@ async fn get_live_cities_weather(
     Json(state.live_intel.fetch_all_cities_weather(&state.cities).await)
 }
 
+async fn get_investment_zones(
+    State(state): State<Arc<AppState>>,
+) -> Json<Vec<InvestmentZoneGuide>> {
+    Json(state.investment_zones.clone())
+}
+
+async fn post_investment_simulate(
+    State(state): State<Arc<AppState>>,
+    Json(req): Json<InvestmentSimRequest>,
+) -> Json<InvestmentSimResult> {
+    Json(investment::simulate_zone_investment(
+        &state.investment_zones,
+        &state.properties,
+        &req,
+    ))
+}
+
 #[tokio::main]
 async fn main() {
     let state = Arc::new(AppState {
@@ -417,6 +437,7 @@ async fn main() {
         nearby_pois: data::nearby_pois(),
         moj_monthly_trends: data::moj_monthly_trends(),
         property_types: data::property_types(),
+        investment_zones: investment::investment_zones(),
         moj_deals: RwLock::new(data::moj_deals()),
         bookings: RwLock::new(Vec::new()),
         deal_seq: AtomicU64::new(1),
@@ -443,6 +464,8 @@ async fn main() {
         .route("/api/live/climate", get(get_live_climate))
         .route("/api/live/wiki", get(get_live_wiki))
         .route("/api/live/cities-weather", get(get_live_cities_weather))
+        .route("/api/investment/zones", get(get_investment_zones))
+        .route("/api/investment/simulate", post(post_investment_simulate))
         .fallback_service(spa_service)
         .layer(CorsLayer::permissive())
         .with_state(state);

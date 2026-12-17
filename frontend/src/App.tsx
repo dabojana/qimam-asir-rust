@@ -30,6 +30,7 @@ import { PropertyDetailModal } from './components/PropertyDetailModal';
 import { AiAdvisorDrawer } from './components/AiAdvisorDrawer';
 import { AnalyticsPageHeader } from './components/AnalyticsPageHeader';
 import { LiveAsirClimateAndWikiSection } from './components/LiveAsirIntelPanels';
+import { InvestmentZonePage } from './components/InvestmentZonePage';
 import { CityLiveWeatherBadge, rustLiveCitiesWeather } from './api/rustBackend';
 
 function readRouteFromHash(): { page: AppPage; propertyId: string | null } {
@@ -38,6 +39,7 @@ function readRouteFromHash(): { page: AppPage; propertyId: string | null } {
     const id = decodeURIComponent(hash.replace('#/property/', '').split('?')[0]);
     if (id) return { page: 'property', propertyId: id };
   }
+  if (hash.startsWith('#/invest')) return { page: 'invest', propertyId: null };
   if (hash.startsWith('#/analytics')) return { page: 'analytics', propertyId: null };
   if (hash.startsWith('#/properties')) return { page: 'properties', propertyId: null };
   return { page: 'home', propertyId: null };
@@ -129,13 +131,15 @@ export default function App() {
 
   const navigateTo = (page: AppPage, sectionId?: string) => {
     const targetHash =
-      page === 'analytics'
-        ? '#/analytics'
-        : page === 'properties'
-          ? '#/properties'
-          : page === 'property' && detailProperty
-            ? `#/property/${encodeURIComponent(detailProperty.id)}`
-            : '#/';
+      page === 'invest'
+        ? '#/invest'
+        : page === 'analytics'
+          ? '#/analytics'
+          : page === 'properties'
+            ? '#/properties'
+            : page === 'property' && detailProperty
+              ? `#/property/${encodeURIComponent(detailProperty.id)}`
+              : '#/';
     if (window.location.hash !== targetHash) {
       window.history.pushState(null, '', targetHash);
     }
@@ -444,6 +448,22 @@ export default function App() {
         </main>
       )}
 
+      {/* =========================================================
+          PAGE 5: صفحة الاستثمار ودليل النطاقات (#/invest)
+         ========================================================= */}
+      {activePage === 'invest' && (
+        <main>
+          <InvestmentZonePage
+            onGoHome={() => navigateTo('home')}
+            onOpenProperty={openPropertyPage}
+            onLocateOnMap={handleLocateOnMap}
+            onOpenAdvisor={handleOpenAdvisor}
+            weatherByCity={weatherByCity}
+            darkMode={darkMode}
+          />
+        </main>
+      )}
+
       {/* Deep Forest-Pine Architectural Footer (#071A14) */}
       <footer className="bg-[#071A14] text-emerald-100/80 border-t border-emerald-400/20">
         <div className="mx-auto max-w-[1440px] px-4 py-14 sm:px-6 lg:px-8">
@@ -485,6 +505,15 @@ export default function App() {
                     className="hover:text-emerald-300 transition-colors cursor-pointer"
                   >
                     صفحة العقارات الموثقة
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => navigateTo('invest')}
+                    className="hover:text-emerald-300 transition-colors cursor-pointer"
+                  >
+                    الاستثمار ودليل النطاقات (النماص وتنومة #585)
                   </button>
                 </li>
                 <li>

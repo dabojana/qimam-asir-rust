@@ -9,7 +9,7 @@ import {
   Moon,
 } from 'lucide-react';
 
-export type AppPage = 'home' | 'properties' | 'analytics' | 'property';
+export type AppPage = 'home' | 'properties' | 'analytics' | 'property' | 'invest';
 
 interface NavbarProps {
   activePage: AppPage;
@@ -175,6 +175,22 @@ export const Navbar: React.FC<NavbarProps> = ({
             }`}
           >
             الخرائط
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onNavigate('invest')}
+            className={`whitespace-nowrap pb-1.5 pt-1 text-sm font-extrabold transition-all cursor-pointer ${
+              activePage === 'invest'
+                ? darkMode
+                  ? 'text-emerald-300 border-b-[2.5px] border-emerald-400'
+                  : 'text-[#0B5D32] border-b-[2.5px] border-[#0A8746]'
+                : darkMode
+                  ? 'text-emerald-100/80 hover:text-white'
+                  : 'text-[#1E3A2B] hover:text-[#0A8746]'
+            }`}
+          >
+            الاستثمار والنطاقات
           </button>
 
           <button
@@ -350,6 +366,21 @@ export const Navbar: React.FC<NavbarProps> = ({
             }`}
           >
             <span>العقارات الموثقة</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              setMobileOpen(false);
+              onNavigate('invest');
+            }}
+            className={`flex w-full items-center justify-between rounded-2xl px-4 py-2.5 text-sm font-extrabold ${
+              activePage === 'invest'
+                ? 'bg-[#EBF7F0] text-[#0A8746] dark:bg-emerald-900 dark:text-emerald-100'
+                : 'text-slate-700 dark:text-emerald-100'
+            }`}
+          >
+            <span>الاستثمار ودليل النطاقات (#585)</span>
           </button>
 
           <button
