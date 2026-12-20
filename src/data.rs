@@ -646,7 +646,9 @@ pub fn mountain_landmarks() -> Vec<MountainLandmark> {
 
 pub fn poi_categories() -> Vec<PoiCategoryInfo> {
     vec![
-        PoiCategoryInfo { id: "parks".into(), label: "المنتزهات".into(), emoji: "🌲".into() },
+        PoiCategoryInfo { id: "parks".into(), label: "المنتزهات والحدائق".into(), emoji: "🌲".into() },
+        PoiCategoryInfo { id: "hotels".into(), label: "الفنادق".into(), emoji: "🏨".into() },
+        PoiCategoryInfo { id: "services".into(), label: "الخدمات والمولات".into(), emoji: "🛍️".into() },
         PoiCategoryInfo { id: "schools".into(), label: "المدارس".into(), emoji: "🏫".into() },
         PoiCategoryInfo { id: "hospitals".into(), label: "المستشفيات".into(), emoji: "🏥".into() },
         PoiCategoryInfo { id: "mosques".into(), label: "المساجد".into(), emoji: "🕌".into() },
@@ -657,10 +659,25 @@ pub fn poi_categories() -> Vec<PoiCategoryInfo> {
 
 pub fn nearby_pois() -> Vec<NearbyPoi> {
     let raw: &[(&str, &str, &str, &str, f64, f64, f64, u32)] = &[
-        // Abha
+        // Abha — Parks, Hotels & Services
         ("poi-1", "حديقة أبو خيال البانورامية", "parks", "abha", 18.2112, 42.4955, 4.6, 1840),
         ("poi-2", "منتزه السلام — أبها", "parks", "abha", 18.2485, 42.5490, 4.4, 920),
+        ("poi-abha-p3", "حديقة الأندلس — أبها", "parks", "abha", 18.2238, 42.5175, 4.5, 760),
+        ("poi-abha-p4", "حديقة الشلال — أبها", "parks", "abha", 18.2150, 42.5025, 4.6, 1140),
+        ("poi-abha-p5", "ممشى الضباب — أبها", "parks", "abha", 18.2088, 42.4870, 4.8, 2650),
+        ("poi-abha-p6", "منتزه قمم السودة الوطني", "parks", "abha", 18.2736, 42.3694, 4.8, 3420),
+        ("poi-abha-h1", "فندق قصر أبها (Abha Palace)", "hotels", "abha", 18.2115, 42.4868, 4.5, 2180),
+        ("poi-abha-h2", "فندق بلو إن بوتيك — أبها", "hotels", "abha", 18.2189, 42.4995, 4.6, 940),
+        ("poi-abha-h3", "فندق سيتادينز أبها (Citadines)", "hotels", "abha", 18.2468, 42.5872, 4.7, 1320),
+        ("poi-abha-h4", "فندق شفا أبها", "hotels", "abha", 18.2192, 42.5078, 4.3, 680),
+        ("poi-abha-h5", "أجنحة المحالة الفندقية — أبها", "hotels", "abha", 18.2575, 42.5620, 4.5, 410),
+        ("poi-abha-h6", "منتجع سحاب السودة الفندقي", "hotels", "abha", 18.2715, 42.3780, 4.7, 520),
+        ("poi-abha-s1", "الراشد مول — أبها", "services", "abha", 18.2378, 42.5645, 4.5, 4120),
+        ("poi-abha-s2", "عسير مول — طريق الملك فهد", "services", "abha", 18.2498, 42.5920, 4.4, 3850),
+        ("poi-abha-s3", "أمانة منطقة عسير", "services", "abha", 18.2180, 42.5060, 4.3, 510),
+        ("poi-abha-s4", "جامعة الملك خالد — القريقر", "services", "abha", 18.2490, 42.5595, 4.5, 1620),
         ("poi-3", "مستشفى عسير المركزي", "hospitals", "abha", 18.2340, 42.5315, 4.2, 640),
+        ("poi-abha-med2", "مستشفى أبها الخاص العالمي", "hospitals", "abha", 18.2588, 42.5735, 4.4, 890),
         ("poi-4", "مدارس منارات أبها الأهلية", "schools", "abha", 18.2555, 42.5590, 4.5, 310),
         ("poi-5", "جامع الملك فيصل الكبير", "mosques", "abha", 18.2255, 42.5082, 4.8, 1120),
         ("poi-6", "مقهى مطل الضباب المختص", "cafes", "abha", 18.2630, 42.5612, 4.7, 780),

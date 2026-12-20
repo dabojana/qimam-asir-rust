@@ -499,6 +499,14 @@ export const SpatialHeatmapSection: React.FC<SpatialHeatmapSectionProps> = ({
                 : 'border-emerald-200 bg-white text-slate-600 hover:bg-emerald-50'
             } text-xs font-bold py-2 cursor-pointer">${isCompared ? '✓' : '+'}</button>
           </div>
+          ${
+            prop.cityId === 'abha'
+              ? `<div class="pt-1 border-t border-emerald-100 flex items-center justify-between gap-2 text-[10px] font-bold">
+                  <span class="text-[#0A7A49]">🌲 حدائق · 🏨 فنادق · 🛍️ خدمات</span>
+                  <a href="https://umaps.momah.gov.sa/" target="_blank" rel="noopener noreferrer" class="text-[#0A7A49] hover:underline">خريطة UMaps ↗</a>
+                </div>`
+              : ''
+          }
         </div>
       `;
 

@@ -24,6 +24,7 @@ import {
 } from '../utils/spatialUtils';
 import { rustCreateBooking, rustMortgage } from '../api/rustBackend';
 import { PropertyLiveIntelPanel } from './LiveAsirIntelPanels';
+import { AbhaNearbyUmapsPanel } from './AbhaNearbyUmapsPanel';
 
 interface PropertyDetailModalProps {
   property: PropertyItem | null;
@@ -345,6 +346,11 @@ export const PropertyDetailModal: React.FC<PropertyDetailModalProps> = ({
 
           {/* Live Open-Meteo Weather, Fog Index, Sunrise-Sunset Compass & Arabic Wikipedia */}
           <PropertyLiveIntelPanel property={property} darkMode={darkMode} />
+
+          {/* Abha-Only: Nearby Parks, Hotels, Services + MOMAH UMaps Official Link */}
+          {property.cityId === 'abha' && (
+            <AbhaNearbyUmapsPanel property={property} darkMode={darkMode} />
+          )}
 
           {/* Interactive Saudi Mortgage & 5% RETT Calculator */}
           <div

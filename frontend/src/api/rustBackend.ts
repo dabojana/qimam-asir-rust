@@ -343,6 +343,59 @@ export async function rustLiveCitiesWeather(): Promise<CityLiveWeatherBadge[] | 
   }
 }
 
+export interface AbhaNearbyPlace {
+  id: string;
+  name: string;
+  category: 'parks' | 'hotels' | 'services';
+  subLabel: string;
+  emoji: string;
+  lat: number;
+  lng: number;
+  distanceKm: number;
+  driveMinutes: number;
+  source: string;
+  googleMapsUrl: string;
+}
+
+export interface AbhaNearbySummary {
+  parksCount: number;
+  hotelsCount: number;
+  servicesCount: number;
+}
+
+export interface AbhaNearbyResponse {
+  city: string;
+  centerLat: number;
+  centerLng: number;
+  radiusKm: number;
+  umapsUrl: string;
+  googleMapsUrl: string;
+  osmUrl: string;
+  source: string;
+  cached: boolean;
+  summary: AbhaNearbySummary;
+  items: AbhaNearbyPlace[];
+}
+
+export async function rustAbhaNearby(
+  lat: number,
+  lng: number,
+  radiusKm = 6
+): Promise<AbhaNearbyResponse | null> {
+  try {
+    const qs = new URLSearchParams({
+      lat: String(lat),
+      lng: String(lng),
+      radiusKm: String(radiusKm),
+    });
+    const res = await fetch(`/api/live/abha-nearby?${qs.toString()}`);
+    if (!res.ok) return null;
+    return await res.json();
+  } catch {
+    return null;
+  }
+}
+
 export interface ZonePriceBreakdown {
   propertyType: string;
   avgAreaSqm: number;

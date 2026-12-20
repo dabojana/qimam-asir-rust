@@ -97,6 +97,8 @@ export type PoiCategory =
   | 'schools'
   | 'hospitals'
   | 'parks'
+  | 'hotels'
+  | 'services'
   | 'mosques'
   | 'cafes'
   | 'landmarks';
@@ -794,7 +796,9 @@ export const MOUNTAIN_LANDMARKS: MountainLandmark[] = [
 ];
 
 export const POI_CATEGORIES: { id: PoiCategory; label: string; emoji: string }[] = [
-  { id: 'parks', label: 'المنتزهات', emoji: '🌲' },
+  { id: 'parks', label: 'المنتزهات والحدائق', emoji: '🌲' },
+  { id: 'hotels', label: 'الفنادق', emoji: '🏨' },
+  { id: 'services', label: 'الخدمات والمولات', emoji: '🛍️' },
   { id: 'schools', label: 'المدارس', emoji: '🏫' },
   { id: 'hospitals', label: 'المستشفيات', emoji: '🏥' },
   { id: 'mosques', label: 'المساجد', emoji: '🕌' },
@@ -803,10 +807,25 @@ export const POI_CATEGORIES: { id: PoiCategory; label: string; emoji: string }[]
 ];
 
 export const NEARBY_POIS: NearbyPoi[] = [
-  // Abha
+  // Abha — Parks, Hotels & Services
   { id: 'poi-1', name: 'حديقة أبو خيال البانورامية', category: 'parks', cityId: 'abha', lat: 18.2112, lng: 42.4955, rating: 4.6, reviews: 1840 },
   { id: 'poi-2', name: 'منتزه السلام — أبها', category: 'parks', cityId: 'abha', lat: 18.2485, lng: 42.5490, rating: 4.4, reviews: 920 },
+  { id: 'poi-abha-p3', name: 'حديقة الأندلس — أبها', category: 'parks', cityId: 'abha', lat: 18.2238, lng: 42.5175, rating: 4.5, reviews: 760 },
+  { id: 'poi-abha-p4', name: 'حديقة الشلال — أبها', category: 'parks', cityId: 'abha', lat: 18.2150, lng: 42.5025, rating: 4.6, reviews: 1140 },
+  { id: 'poi-abha-p5', name: 'ممشى الضباب — أبها', category: 'parks', cityId: 'abha', lat: 18.2088, lng: 42.4870, rating: 4.8, reviews: 2650 },
+  { id: 'poi-abha-p6', name: 'منتزه قمم السودة الوطني', category: 'parks', cityId: 'abha', lat: 18.2736, lng: 42.3694, rating: 4.8, reviews: 3420 },
+  { id: 'poi-abha-h1', name: 'فندق قصر أبها (Abha Palace)', category: 'hotels', cityId: 'abha', lat: 18.2115, lng: 42.4868, rating: 4.5, reviews: 2180 },
+  { id: 'poi-abha-h2', name: 'فندق بلو إن بوتيك — أبها', category: 'hotels', cityId: 'abha', lat: 18.2189, lng: 42.4995, rating: 4.6, reviews: 940 },
+  { id: 'poi-abha-h3', name: 'فندق سيتادينز أبها (Citadines)', category: 'hotels', cityId: 'abha', lat: 18.2468, lng: 42.5872, rating: 4.7, reviews: 1320 },
+  { id: 'poi-abha-h4', name: 'فندق شفا أبها', category: 'hotels', cityId: 'abha', lat: 18.2192, lng: 42.5078, rating: 4.3, reviews: 680 },
+  { id: 'poi-abha-h5', name: 'أجنحة المحالة الفندقية — أبها', category: 'hotels', cityId: 'abha', lat: 18.2575, lng: 42.5620, rating: 4.5, reviews: 410 },
+  { id: 'poi-abha-h6', name: 'منتجع سحاب السودة الفندقي', category: 'hotels', cityId: 'abha', lat: 18.2715, lng: 42.3780, rating: 4.7, reviews: 520 },
+  { id: 'poi-abha-s1', name: 'الراشد مول — أبها', category: 'services', cityId: 'abha', lat: 18.2378, lng: 42.5645, rating: 4.5, reviews: 4120 },
+  { id: 'poi-abha-s2', name: 'عسير مول — طريق الملك فهد', category: 'services', cityId: 'abha', lat: 18.2498, lng: 42.5920, rating: 4.4, reviews: 3850 },
+  { id: 'poi-abha-s3', name: 'أمانة منطقة عسير', category: 'services', cityId: 'abha', lat: 18.2180, lng: 42.5060, rating: 4.3, reviews: 510 },
+  { id: 'poi-abha-s4', name: 'جامعة الملك خالد — القريقر', category: 'services', cityId: 'abha', lat: 18.2490, lng: 42.5595, rating: 4.5, reviews: 1620 },
   { id: 'poi-3', name: 'مستشفى عسير المركزي', category: 'hospitals', cityId: 'abha', lat: 18.2340, lng: 42.5315, rating: 4.2, reviews: 640 },
+  { id: 'poi-abha-med2', name: 'مستشفى أبها الخاص العالمي', category: 'hospitals', cityId: 'abha', lat: 18.2588, lng: 42.5735, rating: 4.4, reviews: 890 },
   { id: 'poi-4', name: 'مدارس منارات أبها الأهلية', category: 'schools', cityId: 'abha', lat: 18.2555, lng: 42.5590, rating: 4.5, reviews: 310 },
   { id: 'poi-5', name: 'جامع الملك فيصل الكبير', category: 'mosques', cityId: 'abha', lat: 18.2255, lng: 42.5082, rating: 4.8, reviews: 1120 },
   { id: 'poi-6', name: 'مقهى مطل الضباب المختص', category: 'cafes', cityId: 'abha', lat: 18.2630, lng: 42.5612, rating: 4.7, reviews: 780 },

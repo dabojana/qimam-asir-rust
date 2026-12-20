@@ -1,3 +1,4 @@
+mod abha_places;
 mod ai_engine;
 mod data;
 mod investment;
@@ -22,6 +23,7 @@ use tower_http::{
     services::{ServeDir, ServeFile},
 };
 
+use crate::abha_places::{AbhaNearbyResponse, AbhaPlacesService};
 use crate::investment::{InvestmentSimRequest, InvestmentSimResult, InvestmentZoneGuide};
 use crate::live_intel::{
     CityLiveWeatherBadge, LiveClimateIntel, LiveIntelService, WikiCityGuide,
@@ -47,6 +49,7 @@ struct AppState {
     bookings: RwLock<Vec<ViewingBooking>>,
     deal_seq: AtomicU64,
     live_intel: LiveIntelService,
+    abha_places: AbhaPlacesService,
 }
 
 #[derive(Serialize)]
@@ -409,6 +412,27 @@ async fn get_live_cities_weather(
     Json(state.live_intel.fetch_all_cities_weather(&state.cities).await)
 }
 
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct AbhaNearbyQuery {
+    lat: f64,
+    lng: f64,
+    radius_km: Option<f64>,
+}
+
+async fn get_abha_nearby(
+    State(state): State<Arc<AppState>>,
+    Query(params): Query<AbhaNearbyQuery>,
+) -> Json<AbhaNearbyResponse> {
+    let radius = params.radius_km.unwrap_or(6.0);
+    Json(
+        state
+            .abha_places
+            .fetch_abha_nearby(params.lat, params.lng, radius)
+            .await,
+    )
+}
+
 async fn get_investment_zones(
     State(state): State<Arc<AppState>>,
 ) -> Json<Vec<InvestmentZoneGuide>> {
@@ -442,6 +466,7 @@ async fn main() {
         bookings: RwLock::new(Vec::new()),
         deal_seq: AtomicU64::new(1),
         live_intel: LiveIntelService::new(),
+        abha_places: AbhaPlacesService::new(),
     });
 
     let spa_service = ServeDir::new("dist").fallback(ServeFile::new("dist/index.html"));
@@ -464,6 +489,7 @@ async fn main() {
         .route("/api/live/climate", get(get_live_climate))
         .route("/api/live/wiki", get(get_live_wiki))
         .route("/api/live/cities-weather", get(get_live_cities_weather))
+        .route("/api/live/abha-nearby", get(get_abha_nearby))
         .route("/api/investment/zones", get(get_investment_zones))
         .route("/api/investment/simulate", post(post_investment_simulate))
         .fallback_service(spa_service)
